@@ -1,0 +1,75 @@
+name: Gita Supersite — Ramayana commentaries to ParaBuddhi
+
+# Fetches the Sanskrit commentary pages sarga by sarga (10 s apart, as robots.txt asks) and saves them
+# straight into the private ParaBuddhi repository: source/_raw/valmiki_gitasupersite_ramayana/
+#   <kanda>/<commentary>/sarga_NNN.txt and _html/... (pages as served).
+# No text is stored in this repository. The crawl takes days and a job may run six hours, so the parts
+# run one after another; each resumes from what ParaBuddhi already holds. A finished crawl makes no requests.
+
+on:
+  push:
+    branches: [pradeep/gita-download]
+  workflow_dispatch:
+
+concurrency:
+  group: gita-supersite-download
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/valmiki_gs
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install --quiet beautifulsoup4 lxml
+
+      - name: Check out ParaBuddhi
+        env:
+          PARABUDDHI_TOKEN: ${{ secrets.PARABUDDHI_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$PARABUDDHI_TOKEN" || { echo "::error::PARABUDDHI_TOKEN is not set"; exit 2; }
+          git clone --quiet --depth 1 --filter=blob:none --sparse "https://x-access-token:${PARABUDDHI_TOKEN}@github.com/Tribhuvanachar/ParaBuddhi.git" pb
+          git -C pb sparse-checkout set source/_raw/valmiki_gitasupersite_ramayana
+          git -C pb config user.name parabuddhi-dump
+          git -C pb config user.email noreply@anthropic.com
+
+      - name: Fetch, saving to ParaBuddhi every half hour
+        run: |
+          set -uo pipefail
+          DIR=source/_raw/valmiki_gitasupersite_ramayana
+          mkdir -p "pb/$DIR"
+          printf '_lock\n*.part\n' > "pb/$DIR/.gitignore"
+          save() {
+            git -C pb add "$DIR"
+            git -C pb diff --cached --quiet && return 0
+            git -C pb commit --quiet -m "raw: valmiki_gitasupersite_ramayana progress"
+            for i in 1 2 3 4 5; do
+              git -C pb pull --quiet --rebase && git -C pb push --quiet && return 0
+              sleep 30
+            done
+            echo "::error::could not save to ParaBuddhi"
+            return 1
+          }
+          for round in $(seq 1 11); do
+            timeout 29m python -u tools/valmiki_gs/fetch.py --out "$PWD/pb/$DIR"
+            rc=$?
+            save || exit 1
+            echo "round $round: $(find "pb/$DIR/_html" -name '*.gz' 2>/dev/null | wc -l) pages held"
+            if [ "$rc" = 0 ]; then echo "complete"; break; fi
+          done
