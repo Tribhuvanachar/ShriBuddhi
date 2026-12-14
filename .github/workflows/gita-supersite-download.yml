@@ -67,8 +67,8 @@ jobs:
             return 1
           }
           for round in $(seq 1 11); do
-            timeout 29m python -u tools/valmiki_gs/fetch.py --out "$PWD/pb/$DIR"
-            rc=$?
+            rc=0   # the runner's shell stops at the first failure; a timed-out round (124) is the normal case
+            timeout 29m python -u tools/valmiki_gs/fetch.py --out "$PWD/pb/$DIR" || rc=$?
             save || exit 1
             echo "round $round: $(find "pb/$DIR/_html" -name '*.gz' 2>/dev/null | wc -l) pages held"
             if [ "$rc" = 0 ]; then echo "complete"; break; fi
