@@ -1,0 +1,42 @@
+# Fetches the Hellwig DCS CoNLL-U files for the Harivamsa (github.com/OliverHellwig/sanskrit,
+# dcs/data/conllu/files/Harivaṃśa, ~11 MB) on the runner and writes the sandhi- and
+# compound-split word list to data/itihasa/harivamsha_dcs/ on this branch.
+# Manual: run it from the Actions tab. The DCS licence is CC BY 4.0 (check the repo's README).
+name: DCS Harivamsha segmentation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [pradeep/dcs-harivamsha-segmentation]
+    paths: ['tools/dcs_harivamsha_segment.py']
+
+permissions:
+  contents: write
+
+jobs:
+  segment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch only the Harivamsa conllu files
+        run: |
+          set -e
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/OliverHellwig/sanskrit.git "$RUNNER_TEMP/dcs"
+          cd "$RUNNER_TEMP/dcs"
+          git sparse-checkout set --skip-checks dcs/data/conllu/files
+          ls dcs/data/conllu/files | grep -i 'hari' || true
+      - name: Segment
+        run: |
+          set -e
+          D=$(find "$RUNNER_TEMP/dcs/dcs/data/conllu/files" -maxdepth 1 -type d -iname 'hari*' | head -1)
+          test -n "$D"
+          find "$D" -name '*.conllu' | wc -l
+          python3 tools/dcs_harivamsha_segment.py "$D" data/itihasa/harivamsha_dcs
+          cp "$RUNNER_TEMP/dcs/LICENSE"* data/itihasa/harivamsha_dcs/ 2>/dev/null || true
+      - name: Commit result to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/itihasa/harivamsha_dcs
+          git commit -m "DCS segmentation of the Harivamsa" || echo nothing to commit
+          git push
