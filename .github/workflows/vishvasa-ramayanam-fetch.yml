@@ -1,0 +1,44 @@
+name: Vishvasa Ramayana - land full repo in ParaBuddhi (one-off)
+# Clones vishvAsa/rAmAyaNam (branch content) on the runner and commits a git-archive
+# (no .git) into ParaBuddhi source/_raw/vishvasa_ramayanam/ in 9 MB parts. Raw data only.
+on:
+  push:
+    branches: [pradeep/vishvasa-fetch]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Clone source and pack
+        run: |
+          set -eu
+          git clone --depth 1 --branch content https://github.com/vishvAsa/rAmAyaNam.git src
+          SHA=$(git -C src rev-parse HEAD); echo "SHA=$SHA" >> "$GITHUB_ENV"
+          S=${SHA:0:12}; echo "S=$S" >> "$GITHUB_ENV"
+          git -C src archive --format=tar.gz --prefix="rAmAyaNam-$S/" -o "$PWD/$(date -u +%Y%m%d)_$S.tar.gz" HEAD
+          ls -l *.tar.gz
+      - name: Land in ParaBuddhi
+        env:
+          PARABUDDHI_TOKEN: ${{ secrets.PARABUDDHI_TOKEN }}
+        run: |
+          set -eu
+          test -n "$PARABUDDHI_TOKEN"
+          git clone --depth 1 --filter=blob:none --sparse "https://x-access-token:${PARABUDDHI_TOKEN}@github.com/Tribhuvanachar/ParaBuddhi.git" pb
+          cd pb
+          git sparse-checkout add source/_raw/vishvasa_ramayanam
+          D=source/_raw/vishvasa_ramayanam
+          F=$(ls ../*.tar.gz); B=$(basename "$F" .tar.gz)
+          if [ -f "$D/LATEST_parts.json" ] && grep -q "$S" "$D/LATEST_parts.json"; then echo "already landed"; exit 0; fi
+          mkdir -p "$D/${B}_parts"
+          split -b 9000000 -d -a 2 "$F" "$D/${B}_parts/$B.tar.gz.part"
+          printf '{\n "id": "vishvasa_ramayanam",\n "repo": "vishvAsa/rAmAyaNam",\n "branch": "content",\n "commit": "%s",\n "snapshot": "%s_parts/",\n "bytes": %s,\n "sha256": "%s",\n "note": "git archive without .git, 9 MB parts; join with cat *.part* > file.tar.gz"\n}\n' "$S" "$B" "$(stat -c %s "$F")" "$(sha256sum "$F" | cut -d' ' -f1)" > "$D/LATEST_parts.json"
+          git config user.name "raw-landing"; git config user.email "raw-landing@users.noreply.github.com"
+          for p in "$D/${B}_parts"/*; do
+            git add "$p"; git diff --cached --quiet && continue; git commit -q -m "raw: vishvasa_ramayanam $S, $(basename "$p")"
+            for i in 1 2 3 4 5; do git push origin HEAD:main && break || { git pull -q --rebase origin main; sleep 20; }; done
+          done
+          git add "$D/LATEST_parts.json"; git commit -q -m "raw: vishvasa_ramayanam $S index"
+          for i in 1 2 3 4 5; do git push origin HEAD:main && break || { git pull -q --rebase origin main; sleep 20; }; done
