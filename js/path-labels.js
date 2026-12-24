@@ -422,7 +422,7 @@ window.DGE_PATH_LABELS = {
   chaturvarga_chintamani: 'चतुर्वर्गचिन्तामणिः', dayabhaga: 'दायभागः',
   dharma_sindhu: 'धर्मसिन्धुः', grihastha_ratnakara: 'गृहस्थरत्नाकरः',
   kalpataru: 'कल्पतरुः', mitakshara: 'मिताक्षरा',
-  nirnaya_sindhu: 'निर्णयसिन्धुः', smriti_chandrika: 'स्मृतिचन्द्रिका',
+  nirnaya_sindhu: 'निर्णयसिन्धुः', prayashchittendu_shekhara: 'प्रायश्चित्तेन्दुशेखरः', smriti_chandrika: 'स्मृतिचन्द्रिका',
   angiras_smriti: 'आङ्गिरस्स्मृतिः', atri_smriti: 'अत्रिस्मृतिः',
   brihaspati_smriti: 'बृहस्पतिस्मृतिः', daksha_smriti: 'दक्षस्मृतिः',
   harita_smriti: 'हारीतस्मृतिः', katyayana_smriti: 'कात्यायनस्मृतिः',
