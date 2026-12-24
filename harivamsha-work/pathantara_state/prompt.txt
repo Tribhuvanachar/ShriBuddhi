@@ -1,0 +1,19 @@
+TASK (write all output text in Kannada; Sanskrit verse stays in Devanagari)
+
+Input: a JSON file (path given by the caller), a list of "groups". Each group is ONE Harivamsha verse (or verse-fragment) that other Sanskrit books quote. Fields:
+- id; loc = where the verse is in our Harivamsha text (Kannada string, may be "ಸ್ಥಳ ತಿಳಿಯಲಿಲ್ಲ" = location unknown); verse = quoted verse text as found in the books (clean); our_text = the verse in our Harivamsha text (may be empty).
+- occ = list of DISTINCT occurrences (already de-duplicated: different editions/copies of the same book's same passage have been merged — never mention number of editions/copies/prints). Each occ has: n; books (archive.org titles in English transliteration, may be several editions of the same work); page (scan page); reading (the quoted text in that book, cleaned); before / after (OCR text just before and after the quotation, noisy).
+
+For each group write ONE paragraph in exactly this style (model, from an approved sample):
+
+ಈ ಶ್ಲೋಕ «ममोपरि यथेन्द्रस्त्वं स्थापितो गोभिरीश्वरः । उपेन्द्र इति कृष्ण त्वां गास्यन्ति दिवि देवताः ॥» (ವಿಷ್ಣುಪರ್ವ, ಅಧ್ಯಾಯ 33 (ಕ್ರಮಸಂಖ್ಯೆ 62), ಶ್ಲೋಕ 44) ವನ್ನು ಈ ಗ್ರಂಥಗಳಲ್ಲಿ ಉಲ್ಲೇಖಿಸಲಾಗಿದೆ: (1) ಶ್ರೀಶಂಕರಾಚಾರ್ಯರ ವಿಷ್ಣುಸಹಸ್ರನಾಮ ಭಾಷ್ಯ – "ಉಪೇಂದ್ರೋ ವಾಮನಃ…" (ಶ್ಲೋಕ 30) ಎಂಬಲ್ಲಿ "ಉಪೇಂದ್ರ" ನಾಮದ ವ್ಯಾಖ್ಯಾನದಲ್ಲಿ. (2) ಭಾಗವತ ದಶಮಸ್ಕಂಧದ ಟೀಕಾಸಹಿತ ಪ್ರತಿ – ಗೋಪಿಯರ ರಕ್ಷಾಪ್ರಸಂಗ (ಶ್ಲೋಕ 22–23)ದಲ್ಲಿ "ಶ್ರೀವಿಜಯಧ್ವಜರ ಮತ" ಎಂದು ಹೇಳಿ "ಉಪರಿದೇಶೇ" ಎಂಬಲ್ಲಿ ಉದ್ಧರಿಸಲಾಗಿದೆ. (3) ವಿಷ್ಣುಪುರಾಣದ ಸಂಸ್ಕೃತ ವ್ಯಾಖ್ಯಾನ – ಇಂದ್ರನ ಮಾತು ಎಂದು, ಉಪೇಂದ್ರತ್ವ ಮತ್ತು ಗೋವಿಂದ ಪದದ ವಿವರಣೆಯಲ್ಲಿ. ಇಲ್ಲಿ ಎಲ್ಲ ಗ್ರಂಥಗಳಲ್ಲೂ ಒಂದೇ ಉದ್ದೇಶ: ಕೃಷ್ಣನನ್ನು "ಇಂದ್ರನಿಗಿಂತ ಮೇಲಿನ ಇಂದ್ರ" ಎಂದು ಇಂದ್ರನೇ ಕರೆದನು, ಆದ್ದರಿಂದ "ಉಪೇಂದ್ರ" ಎಂಬ ಹೆಸರು ಬಂದಿತು ಎಂದು ತೋರಿಸಲು ಈ ಶ್ಲೋಕವನ್ನು ಪ್ರಮಾಣವಾಗಿ ಉದ್ಧರಿಸಿದ್ದಾರೆ.
+
+Rules:
+1. Header: «verse» — use our_text if non-empty and sensible, otherwise verse (≤ two lines; if long, give the first pāda-group followed by "…"). Then (loc). If loc is "ಸ್ಥಳ ತಿಳಿಯಲಿಲ್ಲ", write "(ನಮ್ಮ ಹರಿವಂಶ ಪಠ್ಯದಲ್ಲಿ ಸ್ಥಳ ತಿಳಿಯಲಿಲ್ಲ)" and, if a book's own text names the parva/adhyaya (e.g. "हरिवंशे विष्णुपर्वणि …अध्याये"), mention it in that book's item.
+2. Number of items = number of occ (one item per occ). If there is exactly one occ write "ಈ ಗ್ರಂಥದಲ್ಲಿ ಉಲ್ಲೇಖಿಸಲಾಗಿದೆ:" and one item (no "(1)" needed). Otherwise "ಈ ಗ್ರಂಥಗಳಲ್ಲಿ ಉಲ್ಲೇಖಿಸಲಾಗಿದೆ: (1) … (2) …".
+3. Each item: Kannada name of the work (author/commentary/volume if the title or text shows it), then "–" and in 1–2 sentences where/why the verse is quoted, judged from before/after (the topic being explained; the word or story it supports; whether the book names the source as हरिवंश/श्रीहरिवंश with chapter reference). If an occ's books list shows more than one work-title that are clearly different works, still make one item and name the main one.
+4. Never invent facts. If before/after are too noisy to tell the purpose, say only what is certain (e.g. "ಟೀಕೆಯ ಪಾದಟಿಪ್ಪಣಿಯಲ್ಲಿ ಉದ್ಧರಿಸಲಾಗಿದೆ"). Do not add facts about the work that are not in title/context. If the quotation differs from our_text (variant word), note the variant briefly in the item, e.g. 'ಪಾಠ: "..."'.
+5. If there are 2+ items and they share one purpose, end with one sentence saying so (as in the model); otherwise omit.
+6. Do not mention "ಪ್ರತಿ/ಆವೃತ್ತಿ ಸಂಖ್ಯೆ", scan page numbers, rid numbers, or OCR problems.
+7. Kannada style: scholarly, simple; use honorific forms ("ಶ್ರೀಮಧ್ವಾಚಾರ್ಯರು", "ಶ್ರೀಶಂಕರಾಚಾರ್ಯರ"); never "ಭಗವಾನ್"; avoid rare or dramatic words. Transliterate English titles faithfully into Kannada (e.g. Bharat Manjari → ಭಾರತಮಂಜರೀ, Vishnu Purana → ವಿಷ್ಣುಪುರಾಣ); use the traditional name when the title is clearly a known work.
+8. Output: write a UTF-8 JSON file (path given by the caller) containing a list [{"id":<id>,"para":"<paragraph>"} ...] with exactly one entry per input group, same ids. Write the file with your file-writing tool (do not print it). After writing, reply with only "done N".

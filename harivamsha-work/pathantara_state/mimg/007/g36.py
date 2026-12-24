@@ -1,0 +1,8 @@
+import json
+S='C:/Users/Pradeep/AppData/Local/Temp/claude/s/573782736392/scratchpad/'
+g=[x for x in json.load(open(S+'mv007.json',encoding='utf-8')) if x['id']==36][0]
+para="ಈ ಶ್ಲೋಕ «बभूवुस्तु यदोः पुत्राः पञ्च देवसुतोपमाः । सहस्रदः पयोदश्च क्रोष्टा नीलोऽञ्जिकस्तथा ॥» ("+g['loc']+") ವನ್ನು ಈ ಗ್ರಂಥದಲ್ಲಿ ಉಲ್ಲೇಖಿಸಲಾಗಿದೆ: ಋತಂಭರಾ (ನೇಪಾಳೀ–ಸಂಸ್ಕೃತ–ಇಂಗ್ಲಿಷ್ ಸಂಶೋಧನ ತ್ರೈಮಾಸಿಕ, ಸಂಪಾದಕ ಪ್ರೊ. ಡಾ. ವೇಣೀಮಾಧವ ಢಕಾಲ್) – ಇದರಲ್ಲಿರುವ ಪ್ರಾ. ಡಾ. ದುರ್ಗಾಪ್ರಸಾದ ದವಾಡೀ ಅವರ, ಕಾರ್ತವೀರ್ಯೋದಯ ಮಹಾಕಾವ್ಯದ ದಾರ್ಶನಿಕ ಚಿಂತನೆಯನ್ನು ಕುರಿತ ಲೇಖನದ ಪರಿಚಯ ಭಾಗದಲ್ಲಿ, ಯದುವಂಶದಲ್ಲಿ ಹುಟ್ಟಿದ ಮಹಾವೀರ ರಾಜನಾದ ಕೃತವೀರ್ಯನ ವಿವರಣೆಯಲ್ಲಿ “ಯಥಾ ಚೋಕ್ತಂ ಹರಿವಂಶೇ” ಎಂದು ಈ ಶ್ಲೋಕವನ್ನೂ ಮುಂದಿನ “ಸಹಸ್ರದಸ್ಯ ದಾಯಾದಾಃ…” ಮೊದಲಾದ ಶ್ಲೋಕಗಳನ್ನೂ ಉದ್ಧರಿಸಲಾಗಿದೆ."
+o={"rid":2613,"status":"fixed","reading":"यदुवंशे सञ्जातो महावीरो राजा । यथा चोक्तं हरिवंशे – बभूवुस्तु यदोः पुत्राः पञ्च देवसुतोपमाः । सहस्त्रदः पयोदश्च क्रोष्टा नीलोऽञ्जिकस्तथा ।। सहस्त्रदस्य दायादास्त्रयः परमधार्मिकाः । हैहयश्च हयश्चैव राजन् वेणुहयस्तथा ।।",
+"link":"https://archive.org/details/dyml_ritambhara-editor-prof-dr-veni-madhav-dhakal-sanskrit-nepali-english-resear/page/n33/mode/1up","link_changed":True,"printed_page":"16","hv_named":True,
+"note":"Page located (leaf n33, printed p. 16): article on दार्शनिक चिन्तन in the कार्तवीर्योदयमहाकाव्य by प्रा. डा. दुर्गाप्रसाददवाडी (title and author taken from the book's full text of the preceding leaf, not checked on the image). Print spells सहस्त्रदः / सहस्त्रदस्य (स्त्र, a spelling slip for स्र); no quotation marks in print. The Kannada remark at the end of the old reading was not printed text and is removed. The quotation continues with further verses (हैहयस्याभवत् पुत्रो…) on this and the next page."}
+json.dump({"id":36,"para":para,"occ":[o]},open(S+'mimg/007/g36.json','w',encoding='utf-8'),ensure_ascii=False)

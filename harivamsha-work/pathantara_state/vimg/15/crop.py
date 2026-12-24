@@ -1,0 +1,11 @@
+import sys
+from PIL import Image
+# usage: crop.py src out x0 y0 x1 y1 (fractions) scale
+src,out=sys.argv[1],sys.argv[2]
+x0,y0,x1,y1=[float(v) for v in sys.argv[3:7]]
+sc=float(sys.argv[7]) if len(sys.argv)>7 else 2
+im=Image.open(src); w,h=im.size
+c=im.crop((int(x0*w),int(y0*h),int(x1*w),int(y1*h)))
+c=c.resize((int(c.width*sc),int(c.height*sc)),Image.LANCZOS)
+c.save(out)
+print(im.size,c.size)
