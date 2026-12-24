@@ -45,6 +45,7 @@
   var ITEMS = [
     { id: "home", group: "read", label: "DGE Home", glyph: "⌂", href: "render.html" },
     { id: "kavya", group: "read", label: "Kāvya", glyph: "का", href: "kavya/index.html" },
+    { id: "brahmasutra", group: "read", label: "Brahma Sūtra", glyph: "ब्र", href: "vedanta/brahmasutra.html" },
     { id: "tirtha", group: "read", label: "Tīrtha", glyph: "ती", href: "tirtha/index.html" },
     { id: "guru-parampara", group: "read", label: "Guru Paramparā", glyph: "गु", href: "guru-parampara/index.html" },
     { id: "dasa-sahitya", group: "read", label: "Dāsa Sāhitya", glyph: "दा", href: "dasa-sahitya/views/index.html" },

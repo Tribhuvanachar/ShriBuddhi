@@ -91,7 +91,12 @@ EXCLUDE_RELATIVE_DIRS = ("scans", "kamadhenu_dataset", "kamadhenu", "tests",
                          # it directly); everything else here is the bulk
                          # index or a build intermediate superseded by it.
                          "search_index/postings", "search_index/units",
-                         "search_index/vocab", "search_index/words")
+                         "search_index/vocab", "search_index/words",
+                         # The Brahma Sutra study page (24 Dec 2026) reads a
+                         # structure-private tree by its real path, and that
+                         # tree is not on the go-live shelf. Workshop only
+                         # until the lead decides it may be published.
+                         "vedanta")
 EXCLUDE_RELATIVE_FILES = ("search_index/manifest.json", "search_index/backlinks.json")
 
 EXCLUDE_FILES = ("CLAUDE.md", "PENDING.md", "HANDOFF.md", ".gitattributes",
@@ -118,7 +123,9 @@ EXCLUDE_FILES = ("CLAUDE.md", "PENDING.md", "HANDOFF.md", ".gitattributes",
 # readers all treat "not loaded" as "no private names", which is the right
 # answer publicly: those trees have no public path, so nothing out there can
 # need to label or lint one.
-EXCLUDE_GLOBS = ("*.test.js", "test-*.js", "private-names.js")
+EXCLUDE_GLOBS = ("*.test.js", "test-*.js", "private-names.js",
+                 # with the "vedanta" folder above
+                 "brahmasutra.js", "brahmasutra.css")
 
 # Words that name the private side of the project. A hit is not automatically
 # a leak -- parabuddhi matches a line of the Narada Purana, and bhumandala is

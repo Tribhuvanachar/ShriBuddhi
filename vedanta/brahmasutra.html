@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="UTF-8">
+<!-- Guru Vandana guard: bounces anyone arriving by bookmark or deep link
+     back to the vandana at the site root. Must stay the first script here. -->
+<script src="../js/vandana-guard.js?v=2"></script>
+<script src="../js/theme-guard.js?v=1"></script>
+<script src="../js/admin-gate.js?v=1"></script>
+<script src="../js/contact-email.js?v=1"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ब्रह्मसूत्राणि · DGE वेदान्तः</title>
+<meta name="description" content="The Brahma Sutras sutra by sutra in the tradition of Sri Madhvacharya: word division, prose order, sections, the bhashya and its commentaries.">
+<script src="../js/vendor/sanscript-1.3.3.min.js?v=1.3.3"></script>
+<!-- The reader chrome is the Ashtadhyayi page's own; brahmasutra.css adds
+     only the study sections. -->
+<link rel="stylesheet" href="../css/vyakarana-base.css?v=1">
+<link rel="stylesheet" href="../css/ashtadhyayi.css?v=5">
+<link rel="stylesheet" href="../css/intellisense.css?v=2">
+<link rel="stylesheet" href="../css/brahmasutra.css?v=1">
+<link rel="icon" type="image/png" sizes="48x48" href="../images/genie/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/genie/favicon-192.png">
+<link rel="apple-touch-icon" href="../images/genie/apple-touch-icon.png">
+</head>
+<body data-grantha-slug="darshana/vedanta/dvaita/DvaitaVedantaIn/sutra_prasthana/brahma_sutra">
+<header>
+  <div class="bar">
+    <dge-breadcrumb label="ब्रह्मसूत्राणि" deva home-href="../index.html" class="brand"><a href="../index.html" title="DGE Home">⌂ DGE</a><span aria-hidden="true" class="bs-mid">›</span><a href="../index.html?libraryPath=darshana/vedanta/dvaita" class="deva bs-mid">द्वैतवेदान्तः</a><span aria-hidden="true">›</span><span class="deva">ब्रह्मसूत्राणि</span></dge-breadcrumb>
+    <div class="spacer"></div>
+    <input class="jump" id="dge-jump" placeholder="1.1.1" inputmode="decimal" title="Go to a sutra by its number" aria-label="Go to sutra number">
+    <button class="icon" id="dge-listBtn" title="All sutras, by section, with search" aria-label="List and search the sutras">🔍</button>
+    <button class="icon" id="dge-menuBtn" title="Menu: view, script, size, theme" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<div class="drawer" id="dge-menuDrawer">
+  <div class="inner">
+    <button class="x" id="dge-menuClose" aria-label="Close menu">×</button>
+    <h4>☰ Menu</h4>
+    <div class="bs-sm" style="margin-top:6px">Commentaries</div>
+    <div class="ctl" id="dge-modeSeg"><button data-m="read" class="on">☰ Read</button><button data-m="compare">▥ Compare</button></div>
+    <div class="bs-sm" style="margin-top:12px">Script</div>
+    <div class="ctl" id="dge-scriptSeg">
+      <button data-s="devanagari" class="on">देव</button><button data-s="iast">IAST</button>
+      <button data-s="kannada">ಕ</button><button data-s="telugu">తె</button><button data-s="tamil">த</button><button data-s="malayalam">മ</button>
+    </div>
+    <div class="bs-sm" style="margin-top:12px">Size and theme</div>
+    <div class="q">
+      <button id="dge-fontDn" title="smaller">A−</button>
+      <button id="dge-fontUp" title="larger">A+</button>
+      <button id="dge-themeBtn" title="Light / Dark">◐ Light/Dark</button>
+      <button id="dge-focusBtn" title="Show the sutra and its texts only" aria-pressed="false">🎯 Focus</button>
+    </div>
+    <div class="bs-sm" style="margin-top:12px">Other</div>
+    <div class="q">
+      <button id="dge-menuSearchBtn">🔍 Search the whole library</button>
+      <button id="dge-expandAll">⤢ Expand all</button>
+      <button id="dge-collapseAll">⤡ Collapse all</button>
+    </div>
+  </div>
+</div>
+
+<nav class="nav nav-top" aria-label="Previous and next sutra">
+  <button id="dge-prevBtnTop"><small>‹ previous</small><span class="deva" id="dge-prevTTop"></span></button>
+  <button class="next" id="dge-nextBtnTop"><small>next ›</small><span class="deva" id="dge-nextTTop"></span></button>
+</nav>
+
+<main>
+  <div class="crumbs deva" id="dge-crumbs"></div>
+
+  <section class="hero">
+    <div class="sid"><span class="num" id="dge-hnum"></span> · <span id="dge-hpos"></span></div>
+    <div class="sutra deva" id="dge-hsutra">लोड्यते…</div>
+    <div class="translit" id="dge-hsutraIt"></div>
+    <div class="bs-meta" id="dge-hmeta"></div>
+    <div id="dge-hnotice"></div>
+    <div class="heroactions">
+      <button class="btn" id="dge-shareBtn">⧉ Copy sutra and link</button>
+      <button class="btn" id="dge-correctBtn">✏️ Suggest a correction</button>
+    </div>
+  </section>
+
+  <div class="bs-toc" id="dge-toc" role="navigation" aria-label="On this page"></div>
+  <div id="dge-study"></div>
+
+  <div class="cn-summary" id="dge-cnSummary" aria-live="polite"></div>
+  <div class="cn-list" id="dge-cnList" role="list" aria-label="Commentaries: tap one to show or hide it"></div>
+  <div class="dge-layers read" id="dge-layers"></div>
+
+  <div id="dge-related"></div>
+
+  <nav class="nav" aria-label="Previous and next sutra">
+    <button id="dge-prevBtn"><small>‹ previous</small><span class="deva" id="dge-prevT"></span></button>
+    <button class="next" id="dge-nextBtn"><small>next ›</small><span class="deva" id="dge-nextT"></span></button>
+  </nav>
+</main>
+
+<dge-footer class="site-footer-links"><a class="footer-link" href="../index.html#architect">About Us</a><span class="footer-sep">·</span><a class="footer-link" href="mailto:sanatanavidyagurukulam@gmail.com">Contact Us</a><span class="footer-sep">·</span><a class="footer-link" href="https://github.com/Tribhuvanachar/Jagat/blob/main/LICENSE" target="_blank" rel="noopener">License</a><span class="footer-sep">·</span><button class="footer-link" onclick="window.dgeShowTermsNotice()">Terms &amp; Conditions</button></dge-footer>
+
+<div class="backdrop" id="dge-backdrop"></div>
+
+<div class="modal" id="dge-listModal" role="dialog" aria-label="All sutras">
+  <div class="box">
+    <button class="x" id="dge-listClose" aria-label="Close list">×</button>
+    <h4 class="deva">ब्रह्मसूत्राणि · अधिकरणानि</h4>
+    <input id="dge-listSearch" type="search" placeholder="Search: ईक्षते, ikshate, 1.1.5" aria-label="Search the sutras">
+    <div class="bs-padas" id="dge-padas"></div>
+    <div class="bs-results" id="dge-results"></div>
+  </div>
+</div>
+
+<script src="../js/modals.js?v=1"></script>
+<script src="../js/dge-shell.js?v=1"></script>
+<script src="../js/dge-breadcrumb.js?v=1"></script>
+<script src="../js/dge-nav-rail.js?v=6"></script>
+<dge-nav-rail current="brahmasutra"></dge-nav-rail>
+<script src="../js/brahmasutra.js?v=1.0.0"></script>
+<script src="../js/samsadhani.js?v=1"></script>
+<script src="../js/intellisense.js?v=4.71.1"></script>
+<script src="../js/entity-linker.js?v=1.0.0"></script>
+<script src="../js/dge-search.js?v=4.70.0" defer></script>
+<script src="../js/role-access.js?v=1.3.0"></script>
+<script src="../js/private-names.js?v=1"></script>
+<script src="../js/admin-remote.js?v=1"></script>
+<script src="../js/opaque-resolve.js?v=1"></script>
+<script src="../js/global-search.js?v=4.82.0" defer></script>
+</body>
+</html>
