@@ -1,0 +1,10 @@
+Task: synonym consolidation for a Harivamsha word-meaning collection (the scholar is a Kannada speaker; you work alone, no questions).
+Input: C:/GitHub/Vyakhyana_shabdasangraha/work/hv_ctx/{DIR}/part{N}.json — a JSON list of groups {"sloka", "word", "items": [{"cid", "kind" ("" | "निरुक्तिः" | "व्याकरणम्"), "artha", "kosha_quote", "kosha"}]}. Each group is ONE word of ONE Harivamsha verse with 2 or more already context-approved meanings taken from other commentaries.
+Your job: decide which items to KEEP so that the reader gets each distinct meaning once.
+Rules:
+- If two or more items are synonyms or near-duplicates (same sense, differing only in wording or length, e.g. "आश्चर्यम्" vs "अत्याश्चर्यम्", or one is a shorter paraphrase contained in the other), keep only the MOST ELABORATE (fullest) one and drop the others.
+- NEVER drop an item that has a kosha_quote (dictionary citation) — such an item is always kept, unless another kept item has the identical artha AND the same kosha_quote.
+- Keep items of kind "निरुक्तिः" (derivations) and "व्याकरणम्" (grammar notes) unless identical to another kept one; do not treat them as synonyms of ordinary meanings.
+- Different senses of the word are all kept. When unsure whether two items are the same sense, keep both.
+- Do not change, merge or rewrite any text.
+Output: C:/GitHub/Vyakhyana_shabdasangraha/work/hv_ctx/out/{PREFIX}_part{N}.jsonl — JSON Lines UTF-8, one line per group: {"sloka": copy, "word": copy, "keep": [cid, ...]} (cids of the items to keep, in the original order; at least one). Cover ALL groups of the part, in order. Use your own script folder C:/GitHub/Vyakhyana_shabdasangraha/work/tmp_hvs_{PREFIX}{N}_k7 if needed; do not touch other files; delete nothing; no git. Python with PYTHONUTF8=1 and C:/ paths. Before finishing, verify with a script that every group is covered once and every cid in keep belongs to that group. Final reply, 3 lines: groups covered, items total, items kept, verification failures.

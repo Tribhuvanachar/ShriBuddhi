@@ -1,0 +1,11 @@
+Task: collect word explanations from Vijayadhvaja's Padaratnavali on the Bhagavata (skandha 2). Work alone, ask no questions.
+First read C:/GitHub/Vyakhyana_shabdasangraha/RULES.md (all of it, including the addendum) and follow it.
+Input: C:/GitHub/Vyakhyana_shabdasangraha/work/bh_pr/in/sk02_part{N}.json — units {adhyaya, shloka, shlokas, mula, tika}. Read every unit in order, completely.
+Differences for the Bhagavata (user's instruction):
+- Undo sandhi first; then collect both simple words and compounds (samasta-pada). Padaratnavali often explains word by word.
+- A compound whose vigraha / meaning the commentator gives is type "samasa": shabda = the compound in the verse's case form, artha = the vigraha/explanation exactly as the commentator words it.
+- Exclude proper names (of persons, places, texts), indeclinables and pronouns as headwords.
+- Keep every distinct explanation of a word (each its own row). shabda should be a word of the verse (mula) or of the variant reading the commentator explains.
+- Skip long theological argument; collect only what explains a word. Precision matters more than recall.
+Output: C:/GitHub/Vyakhyana_shabdasangraha/work/bh_pr/out/sk02_part{N}.jsonl — JSON Lines UTF-8, keys exactly: {"adhyaya","shloka","type" (kosha|artha|vyakarana|nirukti|samasa),"shabda","artha","kosha_quote","kosha","vakya"}. vakya must be an exact contiguous substring of that unit's tika. Write in batches as you go. Judge by reading; do not extract by script rules. Finally verify with your own script (in C:/GitHub/Vyakhyana_shabdasangraha/work/tmp_bhpr_sk02_{N}) that every vakya is a substring of its unit's tika and fix failures. Touch no other files, delete nothing, no git.
+Final reply in 2 lines: units covered, rows written, verification failures.
