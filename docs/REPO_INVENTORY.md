@@ -213,7 +213,7 @@ _Rebuild the things derived from the corpus: the search index, backlinks, sūtra
 - **What it does:** Whenever data changes on main, rebuilds the small derived layers and commits them: sūtra and dhātu occurrence indexes, vṛtta (metre) reports, backlink shards, library status.
 - **Runs when:** manual; push to main touching data/**, !data/vedanga/vyakarana/ashtadhyayi/prayoga_index/**, !data/vedanga/vyakarana/ashtadhyayi/_index/**
 - **Writes:** commits directly to the branch it ran on
-- **Code it runs:** `tools/build_dhatu_prayoga_index.py`, `tools/build_sutra_prayoga_index.py`, `tools/chandas/build_chandas_reports.js`, `tools/gen_library_status.py`, `tools/shard_backlinks.py`
+- **Code it runs:** `tools/build_dhatu_prayoga_index.py`, `tools/build_sutra_prayoga_index.py`, `tools/chandas/build_chandas_reports.js`, `tools/gen_library_status.py`, `tools/shard_backlinks.py`, `tools/stamp_catalog_version.py`
 - **Recommendation: KEEP** — Automatic; keeps every cross-reference current without anyone remembering.
 
 #### `kavya-tracker.yml` — Kāvya tracker — refresh
