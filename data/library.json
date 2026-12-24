@@ -13728,8 +13728,8 @@
     },
     {
       "path": "data/smriti_dharma/dharmashastra/dharma_sindhu/data.json",
-      "populated": false,
-      "title": "Dharma Sindhu",
+      "populated": true,
+      "title": "धर्मसिन्धुः",
       "facets": {
         "default_author": "Kashinatha Upadhyaya (Kashinath Upadhyaya)"
       }
@@ -13765,8 +13765,8 @@
     },
     {
       "path": "data/smriti_dharma/dharmashastra/nirnaya_sindhu/data.json",
-      "populated": false,
-      "title": "Nirnaya Sindhu",
+      "populated": true,
+      "title": "निर्णयसिन्धुः",
       "facets": {
         "default_author": "Kamalakara Bhatta"
       }
@@ -13780,11 +13780,43 @@
       }
     },
     {
-      "path": "data/smriti_dharma/dharmashastra/smriti_chandrika/data.json",
-      "populated": false,
-      "title": "Smriti Chandrika",
+      "path": "data/smriti_dharma/dharmashastra/smriti_chandrika/samskara_kanda/data.json",
+      "populated": true,
+      "title": "स्मृतिचन्द्रिका — संस्कारकाण्डः",
       "facets": {
-        "default_author": "unspecified"
+        "default_author": "Devana Bhatta"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/smriti_chandrika/ahnika_kanda/data.json",
+      "populated": true,
+      "title": "स्मृतिचन्द्रिका — आह्निककाण्डः",
+      "facets": {
+        "default_author": "Devana Bhatta"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/smriti_chandrika/vyavahara_kanda/data.json",
+      "populated": true,
+      "title": "स्मृतिचन्द्रिका — व्यवहारकाण्डः",
+      "facets": {
+        "default_author": "Devana Bhatta"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/smriti_chandrika/shraddha_kanda/data.json",
+      "populated": true,
+      "title": "स्मृतिचन्द्रिका — श्राद्धकाण्डः",
+      "facets": {
+        "default_author": "Devana Bhatta"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/smriti_chandrika/ashaucha_kanda/data.json",
+      "populated": true,
+      "title": "स्मृतिचन्द्रिका — आशौचकाण्डः",
+      "facets": {
+        "default_author": "Devana Bhatta"
       }
     },
     {
