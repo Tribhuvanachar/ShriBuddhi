@@ -78,6 +78,23 @@ marked correct by a scholar on 3 September 2026, so it has not been changed.
 2. सामान्यात्तु (3.2.33) is in neither the bhashya, the Tantradipika nor the Sutradipika. Without it, 3.2 has 42.
 3. 4.4.5 to 4.4.7 should run ब्राह्मेण जैमिनिः, चितिमात्रेण, एवमप्युपन्यासात्, as in the bhashya, the Tantradipika and Shankara.
 
+### The evidence, and what is recommended
+
+The Tantradipika numbers its sutras, so its numbers show the count as well as the order.
+
+| | Kept here | Madhva's bhashya | Tantradipika | Sutradipika | Shankara | Recommended |
+|---|---|---|---|---|---|---|
+| 1 | not in the list | "अशुद्धमिति चेन्न शब्दात्। हिंसारूपत्वात् पापस्यापि सम्भवाद् दुःखं च भवत्विति चेत्। न। शब्दविहितत्वात्।" | no. 320, between 319 अन्याधिष्ठिते and 321 रेतस्सिग्योगोऽथ | "हिंसारूपत्वाद्यज्ञस्य … दुःखसाधनमिति चेन्न। कुतः? शब्दात्" | 3.1.25 | add it as 3.1.27 |
+| 2 | 3.2.33 सामान्यात्तु, then 3.2.34 दर्शनात् | after परमतः सेतून्मान… comes "दर्शनात् तु। दर्शनादेव चान्यानन्दादीनाम्।", then बुद्ध्यर्थः पादवत् | 354 परमतः, 355 दर्शनात्, 356 बुद्ध्यर्थः | no gloss for it; glosses दर्शनात् | 3.2.32 सामान्यात्तु, and no दर्शनात् | remove it |
+| 3 | एवमप्युपन्यासात्, ब्राह्मेण, चितिमात्रेण | ब्राह्मेण जैमिनिः…, चितिमात्रेण…, एवमप्युपन्यासात्… | 546, 547, 548 in the bhashya's order | stops at 4.3.5 | 4.4.5, 4.4.6, 4.4.7 in the bhashya's order | reorder as in the bhashya |
+
+In the third place the sense decides it too: the bhashya explains एवमप्युपन्यासात् as Badarayana
+reconciling Jaimini's view with Audulomi's, so both have to come before it.
+
+Against the change: the sheet of 3 September ticked 3.2.33 by name as correct in place and reading,
+and returned the whole list unaltered. So the ruling is the lead's. Adding one and removing one
+leaves the total at 564.
+
 ### Against Shankara's 555
 
 - In Madhva only: 2.1.5 दृश्यते तु, 2.3.19 युक्तेश्च, 2.4.3 प्रतिज्ञानुपरोधाच्च, 3.1.23 स्मरणाच्च, 3.2.34 दर्शनात्

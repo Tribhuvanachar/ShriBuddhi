@@ -1,5 +1,5 @@
 /* ==========================================================================
- * DGE · Brahma Sutra module  v1.0.0   (page: vedanta/brahmasutra.html)
+ * DGE · Brahma Sutra module  v1.1.0   (page: vedanta/brahmasutra.html)
  *
  * One page per sutra, all 564: the sutra with its section (adhikarana), the
  * word study where one is prepared, every commentary held in
@@ -43,7 +43,7 @@
   var state = {
     index: null, sutras: [], pos: {}, meta: {}, layers: {}, studies: {}, works: null, idx: 0,
     enabled: LS.get("enabled", { bhashya: true, tika_tantradipika: true, tika_tattvaprakashika: true }),
-    script: LS.get("script", "devanagari"), mode: LS.get("mode", "read"), font: LS.get("font", 17),
+    script: LS.get("script", "devanagari"), lang: LS.get("lang", "en"), mode: LS.get("mode", "read"), font: LS.get("font", 17),
     collapsed: {}, listPada: null, pending: null
   };
 
@@ -145,7 +145,7 @@
   function quote(q) {
     return '<div class="bs-q" style="--tag:' + srcTag(q.src) + '"><button class="src deva" data-src="' + esc(q.src) + '" title="Open this passage">' +
       esc(srcTitle(q.src)) + '</button><div class="q deva">' + esc(q.q) + "</div>" +
-      (q.en ? '<div class="n">' + esc(q.en) + ak(q.sutras) + "</div>" : "") + "</div>";
+      (q.en ? '<div class="n">' + ex(q) + ak(q.sutras) + "</div>" : "") + "</div>";
   }
   function quotes(a) { return (a || []).map(quote).join(""); }
   function steps(a) {
@@ -162,6 +162,21 @@
   }
   function kosha(w) { return '<a class="bs-ref" href="../kosha2.html#word=' + encodeURIComponent(w) + '" title="Look this word up in the dictionaries">कोशः</a>'; }
 
+  // Our own explanations come in English (`en`) and, where drafted, Kannada
+  // (`kn`; `into_note_kn` beside `into_note`). "both" puts one under the other.
+  function ex(o, f) {
+    var e = o[f || "en"], k = o[f ? f + "_kn" : "kn"];
+    if (!e || !k || state.lang === "en") return esc(e);
+    k = '<span class="bs-kn" lang="kn">' + esc(k) + "</span>";
+    return state.lang === "kn" ? k : '<span lang="en">' + esc(e) + "</span>" + k;
+  }
+  function langBar(d) {
+    if (!d.anvaya.kn) return "";
+    return '<div class="bs-lang" role="group" aria-label="Language of the explanations"><span class="bs-sm">Explanations in</span>' +
+      [["en", "English"], ["kn", "ಕನ್ನಡ"], ["both", "Both"]].map(function (x) {
+        return '<button data-lang="' + x[0] + '" aria-pressed="' + (state.lang === x[0]) + '">' + x[1] + "</button>"; }).join("") + "</div>";
+  }
+
   function secPada(d) {
     var h = '<div class="bs-line deva">' + d.padaccheda.map(function (p) { return "<span>" + esc(p.w) + "</span>"; }).join('<span class="sep">।</span>') + "</div>";
     if (d.sandhi) h += '<div class="bs-sm deva">सन्धिः: ' + d.sandhi.map(function (s) { return esc(s.t) + ak(s.sutras); }).join(" &nbsp; ") + "</div>";
@@ -175,27 +190,27 @@
       b += quotes(p.quotes);
       (p.parts || []).forEach(function (x) {
         b += '<div class="bs-part"><span class="w deva">' + esc(x.w) + '</span><span class="k deva">' + esc(x.kind) + "</span>" + kosha(x.w) +
-          '<div class="bs-en">' + esc(x.en) + "</div>" + steps(x.steps) + quotes(x.quotes) + "</div>";
+          '<div class="bs-en">' + ex(x) + "</div>" + steps(x.steps) + quotes(x.quotes) + "</div>";
       });
       h += '<details class="bs-word"><summary><span class="w deva">' + esc(p.w) + '</span><span class="k deva">' + esc(p.kind) +
-        '</span><span class="more">open ▾</span><span class="e">' + esc(p.en) + "</span></summary><div>" + b + "</div></details>";
+        '</span><span class="more">open ▾</span><span class="e">' + ex(p) + "</span></summary><div>" + b + "</div></details>";
     });
     return h;
   }
   function secAnuvritti(d) {
     var h = '<div class="bs-h">From earlier sutras</div>', a = d.anuvritti;
-    h += a.into.length ? a.into.map(carried).join("") : '<div class="bs-en">' + esc(a.into_note || "Nothing is carried in.") + "</div>";
+    h += a.into.length ? a.into.map(carried).join("") : '<div class="bs-en">' + (a.into_note ? ex(a, "into_note") : "Nothing is carried in.") + "</div>";
     if ((a.onward || []).length) h += '<div class="bs-h">Onward from this sutra</div>' + a.onward.map(carried).join("");
     h += '<div class="bs-h deva">अध्याहारः <span class="bs-sm">words supplied to complete the sentence</span></div>';
     h += (d.adhyahara || []).map(function (x) {
-      return '<div class="bs-limb"><span class="k deva">[' + esc(x.w) + ']<small>with ' + esc(x["with"]) + '</small></span><div class="bs-en">' + esc(x.en) + "</div>" + steps(x.steps) + quotes(x.quotes) + "</div>";
+      return '<div class="bs-limb"><span class="k deva">[' + esc(x.w) + ']<small>with ' + esc(x["with"]) + '</small></span><div class="bs-en">' + ex(x) + "</div>" + steps(x.steps) + quotes(x.quotes) + "</div>";
     }).join("");
     return h;
   }
   function carried(x) {
     var r = x.to || x.from, link = /^\d+\.\d+\.\d+$/.test(r || "") ? '<a class="bs-ref" href="#' + r + '">' + r + "</a>" : esc(r);
     return '<div class="bs-limb"><span class="k deva">' + esc(x.w) + "<small>" + esc(x.label) + " · " + (x.to ? "to " : "from ") + "</small></span><small>" + link +
-      '</small><div class="bs-en">' + esc(x.en) + "</div>" + quotes(x.quotes) + "</div>";
+      '</small><div class="bs-en">' + ex(x) + "</div>" + quotes(x.quotes) + "</div>";
   }
   function secAnvaya(d) {
     var A = d.anvaya, add = {};
@@ -203,7 +218,7 @@
     var h = '<div class="bs-line deva">' + A.tokens.map(function (t) {
       return t.k === "a" ? '<span class="add" title="supplied">[' + esc(t.w) + "]</span>" : '<span' + (t.k === "s" ? ' class="split" title="taken out of the compound"' : "") + ">" + esc(t.w) + "</span>";
     }).join(" ") + "</div>";
-    h += '<div class="bs-sm">[ ] and a dashed line mark a word that is not in the sutra but is supplied.</div><div class="bs-en">' + esc(A.en) + "</div>";
+    h += '<div class="bs-sm">[ ] and a dashed line mark a word that is not in the sutra but is supplied.</div><div class="bs-en">' + ex(A) + "</div>";
     if (A.rows) {
       h += '<div class="bs-h">Each word as the commentators gloss it</div><div class="bs-grid"><div class="bs-gh deva"><span></span>' +
         A.columns.map(function (c) { return "<span>" + esc(c.t) + "</span>"; }).join("") + "</div>";
@@ -215,16 +230,16 @@
     if (A.full) h += '<div class="bs-h">The whole sentence, in their words</div>' + quotes(A.full);
     if (d.padakritya) {
       h += '<div class="bs-h deva">पदकृत्यम् <span class="bs-sm">what each word is there to rule out</span></div>' +
-        d.padakritya.rows.map(function (r) { return '<div class="an-row"><div class="an-k deva"><b>' + esc(r.w) + '</b></div><div class="an-v"><span class="deva">' + esc(r.sa) + '</span> <span class="bs-sm">' + esc(r.en) + "</span></div></div>"; }).join("") + quotes(d.padakritya.quotes);
+        d.padakritya.rows.map(function (r) { return '<div class="an-row"><div class="an-k deva"><b>' + esc(r.w) + '</b></div><div class="an-v"><span class="deva">' + esc(r.sa) + '</span> <span class="bs-sm">' + ex(r) + "</span></div></div>"; }).join("") + quotes(d.padakritya.quotes);
     }
     return h;
   }
   function secAdhikarana(d) {
     var a = d.adhikarana, h = '<div class="deva"><b>' + esc(a.name) + "</b></div>";
-    h += a.limbs.map(function (l) { return '<div class="bs-limb"><span class="k deva">' + esc(l.k) + "<small>" + esc(l.en) + "</small></span>" + quote({ src: l.src, q: l.q }) + "</div>"; }).join("");
+    h += a.limbs.map(function (l) { return '<div class="bs-limb"><span class="k deva">' + esc(l.k) + "<small>" + ex(l) + "</small></span>" + quote({ src: l.src, q: l.q }) + "</div>"; }).join("");
     if (a.verses) h += '<div class="bs-h">The section in verse</div>' + quotes(a.verses);
     if (d.shastra) {
-      h += '<div class="bs-h">Its place in the whole work</div><div class="bs-en">' + esc(d.shastra.en) + "</div>" + d.shastra.rows.map(function (r) {
+      h += '<div class="bs-h">Its place in the whole work</div><div class="bs-en">' + ex(d.shastra) + "</div>" + d.shastra.rows.map(function (r) {
         return '<div class="bs-limb"><span class="k deva">' + esc(r.w) + "<small>" + esc(r.label) + "</small></span> " + r.to.map(function (t) { return '<a class="bs-ref" href="#' + t + '">' + t + "</a>"; }).join("") + quote({ src: r.src, q: r.q }) + "</div>";
       }).join("");
     }
@@ -283,7 +298,7 @@
       if (!d) {
         box.innerHTML = '<div class="bs-notice">The word study of this sutra (पदच्छेदः, अन्वयः, अनुवृत्तिः) is not prepared yet. Its commentaries are below. <a href="#1.1.1">See a finished one: 1.1.1</a></div>';
       } else {
-        box.innerHTML = (d.status === "unreviewed" ? '<div class="bs-notice">A line under a commentary\'s name is that commentary\'s own wording: tap the name to see it in place. The word division, grammar steps and English notes were composed for this page and no scholar has checked them yet.</div>' : "") +
+        box.innerHTML = (d.status === "unreviewed" ? '<div class="bs-notice">A line under a commentary\'s name is that commentary\'s own wording: tap the name to see it in place. The word division, grammar steps and explanations, English and Kannada, were composed for this page and no scholar has checked them yet.</div>' : "") + langBar(d) +
           sec("pada", "पदच्छेदः", "the words, their grammar and derivation", secPada(d), true) +
           sec("anvaya", "अन्वयः", "prose order, and each word as glossed", secAnvaya(d), true) +
           sec("anuvritti", "अनुवृत्तिः · अध्याहारः", "words carried over and supplied", secAnuvritti(d), true) +
@@ -553,6 +568,7 @@
       if (e.target.closest(".dge-head")) state.collapsed[k] = card.classList.toggle("collapsed");
     });
     document.addEventListener("click", function (e) {
+      var g = e.target.closest("[data-lang]"); if (g) { state.lang = g.dataset.lang; LS.set("lang", state.lang); renderStudy(); return; }
       var s = e.target.closest("[data-src]"); if (s && s.tagName === "BUTTON") { openSrc(s.dataset.src); return; }
       var p = e.target.closest("[data-rel]"); if (p) { var el = p.closest(".bs-rel"); showRel(el, +el.dataset.n + +p.dataset.rel); return; }
       var t = e.target.closest("[data-retry]"); if (!t) return;

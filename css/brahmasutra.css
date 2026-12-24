@@ -24,6 +24,12 @@ button.bs-tag:hover{border-color:var(--accent)}
 .bs-in{padding:0 15px 15px;line-height:1.7}
 .bs-en{color:var(--ink);font-size:14.5px;margin:6px 0}
 .bs-sm{color:var(--muted);font-size:13px}
+/* the explanations in Kannada, and the choice of language */
+.bs-kn{font-family:"Noto Sans Kannada","Noto Serif Kannada",Tunga,sans-serif;line-height:1.65}
+[lang="en"]+.bs-kn{display:block;margin-top:3px}
+.bs-lang{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0 0}
+.bs-lang button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 13px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;min-height:40px}
+.bs-lang button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
 .bs-h{font-weight:700;margin:16px 0 4px;font-size:14.5px;color:var(--accent2)}
 
 /* the divided line, and the prose-order line */
