@@ -15,6 +15,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 STUDY = ROOT / "data/Tattvavada/Itara/Bhagavata_Saroddhara/study"
 sys.path.insert(0, str(ROOT / "tools/saroddhara"))
+import build_study  # noqa: E402
 import check_notes  # noqa: E402
 
 
@@ -45,6 +46,18 @@ def test_both_numberings_run_without_a_gap(index, pages):
 def test_the_first_shloka_and_the_benediction_stand_apart(pages):
     assert pages[0]["shlokas"][0]["mula"][0].startswith("नमः परस्मै पुरुषाय भूयसे")
     assert pages[0]["mangalacharana"]["text"]
+
+
+def test_a_shloka_that_runs_over_the_page_is_whole(pages):
+    # 296 is a prose passage with a number after each part; all five parts belong to it
+    s = next(s for p in pages for s in p["shlokas"] if s["n"] == 296)
+    assert len(s["mula"]) == 5
+    assert s["mula"][-1].startswith("अथ कथञ्चित्") and s["mula"][-1].endswith("भवन्तु ॥")
+
+
+def test_no_letter_of_a_verse_is_lost_with_its_numbers():
+    lines = ["क ख ग ॥ ७ ॥ घ ङ", "च ॥ ८ ॥ छ ज ॥ २९६ ॥ १३ ॥ (६०) ॥"]
+    assert build_study.verse_lines(lines) == ["क ख ग ॥", "घ ङ च ॥", "छ ज ॥"]
 
 
 def test_every_verse_named_on_a_page_is_on_it_or_is_said_to_be_missing(pages):

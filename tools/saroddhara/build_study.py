@@ -203,14 +203,14 @@ MARK = r'(?<=[\u0900-\u0963]){0}(?![०-९])|(?<![०-९।.(/॥])(?<![०-�
 
 def rejoin(body, second):
     """Words the print breaks over a line with a hyphen that the first reading lost."""
-    broken = {p: set(re.findall(r'([\u0900-\u0963]+)[-–]\s*\n\s*([\u0900-\u0963]+)', '\n'.join(t)))
+    broken = {p: set(re.findall(r'([\u0900-\u0963]+) ?[-–]\s*\n\s*([\u0900-\u0963]+)', '\n'.join(t)))
               for p, t in second.items()}
     out = []
     for i, (n, l) in enumerate(body):
         nxt = body[i + 1][1] if i + 1 < len(body) else ''
         w, z = re.search(r'([\u0900-\u0963]+)$', l), re.match(r'([\u0900-\u0963]+)', nxt)
         if l.endswith('-'):
-            l = l[:-1] + '\u0001'
+            l = l[:-1].rstrip() + '\u0001'
         elif w and z and (w[1], z[1]) in broken[n]:
             l += '\u0001'
         out.append((n, l))
@@ -272,6 +272,8 @@ def place_notes(body, foot, verse_rows):
 def verse_lines(lines, starts=None):
     """The verse as printed, numbers and reference taken off, one half to a line."""
     t = flow(x for x in lines if not REFLINE.match(x))
+    # a prose passage carries a number after each part; only the last one closes the shloka
+    t = re.sub(r'(?:॥|।।)\s*[०-९]+\s*(?:॥|।।)(?=\s*[\u0904-\u0939])', '॥', t)
     t = re.sub(r'(?:॥|।।)\s*[०-९]+\s*(?:॥|।।).*$|॥\s*[०-९]+\s*$', '॥', t)
     t = re.sub(r'[।॥]?\s*[०-९]+\s*।\s*[०-९]+\s*।\s*[०-९]+\s*[।॥]?', ' ॥', t)
     t = re.sub(r'(?<=[\u0900-\u0963])\s*$', ' ॥', t)

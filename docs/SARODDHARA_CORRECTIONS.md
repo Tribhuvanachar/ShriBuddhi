@@ -83,6 +83,15 @@ mostly because a verse quoted inside the commentary was filed as a shloka and th
 | 350 | 28.1 | 11.2.38 | तत्कर्म सङ्कल्पविकल्पकं मनो बुधो | अविद्यमानोऽप्यवभाति हि द्वयो ध्यातुर्धिया |
 | 365 | 31.1 | 10.105.42 | य इदमनुशृणोति श्रावयेद्वा मुरारेश्चरितममृतकीर्तेर्वर्णितं | संसारसिन्धुमतिदुस्तरमुत्तितीर्षोर्नान्यः प्लवो भगवतः पुरुषोत्तमस्य। |
 
+## Why `mula/` has 371 records for 367 shlokas
+
+- 358 records hold text of 357 shlokas: 1.5 stands twice, as V004 and V005.
+- 10 shlokas have no record of their own: 4, 8, 16, 54, 137, 166, 248, 268, 278 and 365.
+- 11 records are verses quoted inside a commentary: P01 V009 and V016, P04 V046, P05 V099, P07 V120, P09 V137, P11 V169, P19 V228, P20 V251, V298 and V306.
+- 2 records are verses that no page of this print has: P20 V277 (10.75.54) and P31 V365 (12.4.40).
+
+So 358 + 11 + 2 = 371. Six numbers are used twice there (102, 122, 172, 237, 314, 315) and two not at all (166, 248).
+
 ## Misprints in the numbering
 
 - Shloka 168 is printed 138, 279 is printed 27, 310 is printed 210, 359 is printed 159.
@@ -170,7 +179,7 @@ Many of these are only a different count of adhyayas (skandha 10 runs two apart)
 ## Readings to look at again on the page
 
 Two independent readings of every page were compared word by word: 43790 words agree and 944 places differed. Every difference is settled in
-`tools/saroddhara/study_readings.json`. These 47 still need the scanned page itself. The page marks each one for the reader.
+`tools/saroddhara/study_readings.json`. These 42 still need the scanned page itself. The page marks each one for the reader.
 
 | PDF page | Printed page | Reading kept |
 |---|---|---|
@@ -181,13 +190,11 @@ Two independent readings of every page were compared word by word: 43790 words a
 | 133 | 35 | क्रियोत्तरकाक्वा |
 | 137 | 39 | सर्ववस्तुनि |
 | 142 | 44 | बाह्वङ्घ्र्याद्यङ्गविग्रहः |
-| 143 | 45 | विधानस्त्वमतीव |
 | 151 | 53 | भजन्यनर्थदृक् |
 | 153 | 55 | एकमेव वव्रे |
 | 153 | 55 | वाक्तन्त्यां |
 | 153 | 55 | अनुरून्धानः |
 | 162 | 64 | इच्छती |
-| 175 | 77 | मतिस्तावदुरुक्रमाङ्गिं |
 | 180 | 82 | चाभेदेऽप्यंशर्वोंऽशुमानिति |
 | 181 | 83 | आदर्शे |
 | 190 | 92 | बोढुं |
@@ -200,11 +207,8 @@ Two independent readings of every page were compared word by word: 43790 words a
 | 269 | 171 | नत्स्वं |
 | 269 | 171 | अनूभूतिः |
 | 277 | 179 | पोषणादिकर्त्र्याः |
-| 281 | 183 | चान्तर्हिन्त |
 | 288 | 190 | तुष्येदात्मात्मदो |
-| 289 | 191 | मिथोऽधौघहरं |
 | 298 | 200 | मैत्रीमाद्यावसरे |
-| 317 | 219 | आत्मारामा |
 | 318 | 220 | तद्द्वितीयमिति |
 | 343 | 245 | तद्द्वितीयमिति |
 | 344 | 246 | विभूतीनं |
@@ -224,7 +228,7 @@ Two independent readings of every page were compared word by word: 43790 words a
 
 ## Where the print and the Madhva Bhagavata here read differently
 
-191 places. The print is kept in the Saroddhara and the difference is shown under the shloka. Some are true variants, some may be misprints; neither text was changed.
+190 places. The print is kept in the Saroddhara and the difference is shown under the shloka. Some are true variants, some may be misprints; neither text was changed.
 
 | No. | Print | Bhagavata here |
 |---|---|---|
@@ -286,7 +290,6 @@ Two independent readings of every page were compared word by word: 43790 words a
 | 105 | तदैव सद्गतौ | तदैव तद्गतौ |
 | 105 | जायते रतिः | जायते मतिः |
 | 107 | ऐन्द्रियात् दृष्टश्रुतात्मद्रविणानुचिन्तया | ऐन्द्रियाद् दृष्टश्रुतात्मद्रविणानुचिन्तया |
-| 111 | मतिस्तावदुरुक्रमाङ्गिं | मतिस्तावदुरुक्रमाङ्घ्रिं |
 | 115 | यत्सेवयाशेषगुहाश्रयः स्वराड्विप्रप्रियस्तुष्यति | यत्सेवयाऽशेषगुणाश्रयः स्वराट् विप्रप्रियस्तुष्यति |
 | 116 | यन्मुख इज्यनामभिः | यन्मुख ईड्यनामभिः |
 | 120 | स्वमूर्ध्नि बिभ्रज्जगद्गुरुतमोऽपि | स्वमूर्ध्ना बिभ्रज्जगद्गुरुतरोऽपि |
