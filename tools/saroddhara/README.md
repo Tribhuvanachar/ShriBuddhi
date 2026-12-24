@@ -60,4 +60,7 @@ python3 tools/saroddhara/check_notes.py           → holds every study/notes/NN
 * `study/notes/NNN.json` is AI-assisted writing, one file to a shloka (000 is the mangalacharana), and is shown as
   that. A commentator's words appear in a note only under `said` or a `vigraha` with its `work`, and the check fails
   if they are not in that commentary word for word. Where no commentary gives a derivation the note says so.
+* A sentence of a commentary is `[first words, Kannada]`, and where it holds compounds a third item lists them:
+  `{sa, steps: [[vigraha, name], …], kn, sutras?}`. These vigrahas are worked out here and the reader says so. The
+  verse's own compounds are under its words, and a participle with only a prefix is not listed as a compound.
 * What the pages corrected, and what still needs a look: `docs/SARODDHARA_CORRECTIONS.md`.

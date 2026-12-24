@@ -117,13 +117,18 @@ def drop_a_form(n): n["words"][0]["rupa"] = []
 def put_words_in_a_commentators_mouth(n): _word(n, "said")["said"][0]["sa"] += " कल्पितम्"
 def misnumber_a_sutra(n): _word(n, "sutras")["sutras"][0] = "1.1.1 " + _word(n, "sutras")["sutras"][0].split(" ", 1)[1]
 def leave_devanagari_in_the_kannada(n): n["words"][0]["kn"] += " भगवान्"
+def _compound(n): return next(x[2][0] for x in n["tika"] if len(x) > 2)
+def take_apart_a_compound_that_is_not_there(n): _compound(n)["sa"] = "गजाननः"
+def drop_a_vigraha(n): _compound(n)["steps"] = []
+def drop_the_name_of_a_compound(n): _compound(n)["steps"][0][1] = ""
 def shorten(n): n["summary_kn"][0] += "…"
 
 
 @pytest.mark.parametrize("spoil", [
     drop_a_tika_line, swap_two_tika_lines, empty_an_explanation, drop_a_commentary, drop_a_footnote_line,
     drop_a_word, drop_an_anvaya_word, drop_a_form, put_words_in_a_commentators_mouth, misnumber_a_sutra,
-    leave_devanagari_in_the_kannada, shorten], ids=lambda f: f.__name__)
+    leave_devanagari_in_the_kannada, take_apart_a_compound_that_is_not_there, drop_a_vigraha,
+    drop_the_name_of_a_compound, shorten], ids=lambda f: f.__name__)
 def test_the_check_catches(spoil, first):
     note, page, shloka, sutra = first
     assert check_notes.check(note, page, shloka, sutra) == []

@@ -9,7 +9,9 @@ page except this. It fails when:
     Kannada stands against the wrong sentence;
   - words shown as a commentator's own are not in that commentary;
   - a pada of the padaccheda has no word entry, or a word entry is not a pada;
-  - a word entry lacks its form, a compound its vigraha, or a word its meaning;
+  - a word entry lacks its form, or a word its meaning;
+  - a compound taken apart under a sentence is not in that sentence, or lacks
+    its vigraha, its name or its Kannada;
   - a cited sutra's number and text do not match the Ashtadhyayi index;
   - Kannada prose carries Devanagari letters outside quotation marks.
 """
@@ -33,10 +35,26 @@ def first_words(text, key):
     return flat(text).startswith(flat(key)) and flat(key)
 
 
+def stem(pada):
+    """What sandhi leaves alone in a pada: not its first vowel nor its last consonant."""
+    return re.sub('(त्|म्|[ःंा])$', '', re.sub('^[अ-औ]', '', flat(pada)))
+
+
+def compounds(where, text, found, bad):
+    for c in found:
+        if stem(c['sa']) not in flat(text):
+            bad.append('%s: no compound %s there' % (where, c['sa']))
+        if not c.get('steps') or not all(len(s) == 2 and all(s) for s in c['steps']):
+            bad.append('%s: %s has no vigraha or no name for it' % (where, c['sa']))
+        if not re.search(r'[\u0c80-\u0cff]{3}', c.get('kn', '')):
+            bad.append('%s: %s has no Kannada' % (where, c['sa']))
+
+
 def pairs(where, texts, notes, bad):
     if len(texts) != len(notes):
         bad.append('%s: %d sentences, %d explained' % (where, len(texts), len(notes)))
-    for i, (text, (key, kn)) in enumerate(zip(texts, notes)):
+    for i, (text, (key, kn, *found)) in enumerate(zip(texts, notes)):
+        compounds('%s, sentence %d' % (where, i + 1), text, found[0] if found else [], bad)
         if not first_words(text, key):
             bad.append('%s, sentence %d: note opens "%s", text "%s"' % (where, i + 1, key, text[:40]))
         if not re.search(r'[\u0c80-\u0cff]{3}', kn):

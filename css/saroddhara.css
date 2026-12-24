@@ -22,6 +22,10 @@
 .card p{margin:0 0 6px}
 .said-line{margin:0}
 .explained{border-left:3px solid var(--ai);padding:1px 0 1px 10px;margin:4px 0 14px;font-size:.96em}
+.samasa{margin:8px 0 0;font-size:.94em;line-height:1.65}
+.samasa small{color:var(--muted)}
+.samasa > div{margin:6px 0 0;padding-left:10px;border-left:2px solid var(--line)}
+.samasa i{font-style:normal;font-size:.84em;color:var(--accent)}
 .mark{font-size:.7em;vertical-align:super;line-height:0;color:var(--accent);text-decoration:none;padding:0 3px}
 .foot{font-size:.94em;border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
 .quoted{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;margin:8px 0 14px;background:var(--bg)}

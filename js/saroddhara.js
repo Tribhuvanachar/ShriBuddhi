@@ -92,13 +92,21 @@
       return i % 2 ? '<a class="mark" href="#" data-foot="' + id + x + '">' + num(x) + "</a>" : tr(x);
     }).join("");
   }
+  // the compounds of one commentary sentence, taken apart
+  function samasas(list) {
+    if (!list || !list.length) return "";
+    return '<div class="samasa"><b>' + tr("विग्रहवाक्यानि") + "</b> <small>" + kn("ಇಲ್ಲಿ ಬಿಡಿಸಿದ್ದು, ವ್ಯಾಖ್ಯಾನಕಾರರ ಮಾತಲ್ಲ") + "</small>" + list.map(function (c) {
+      return "<div><b>" + tr(c.sa) + "</b>" + c.steps.map(function (x) { return "<div>" + tr(x[0]) + " <i>" + tr(x[1]) + "</i></div>"; }).join("") +
+        "<div>" + kn(c.kn) + "</div>" + sutras(c.sutras) + "</div>";
+    }).join("") + "</div>";
+  }
   // sentences of a commentary: one paragraph, or each with its Kannada under it
   function lines(text, note, id, after) {
     var open = S.notes && note;
     var out = "", run = [];
     function flush() { if (run.length) out += "<p>" + run.join(" ") + "</p>"; run = []; }
     text.forEach(function (t, i) {
-      if (open) out += '<p class="said-line">' + marks(t, id) + '</p><div class="explained">' + kn(note[i] ? note[i][1] : "") + "</div>";
+      if (open) out += '<p class="said-line">' + marks(t, id) + '</p><div class="explained">' + kn(note[i] ? note[i][1] : "") + samasas(note[i] && note[i][2]) + "</div>";
       else run.push(marks(t, id));
       var extra = after && after(i);
       if (extra) { flush(); out += extra; }
@@ -221,7 +229,7 @@
     if (x.tika_covers) tika = '<p class="quiet">' + kn("ಈ ವ್ಯಾಖ್ಯಾನವು ಈ ಶ್ಲೋಕಗಳಿಗೆ ಒಟ್ಟಿಗೆ ಇದೆ: ") + [].concat(x.tika_covers).map(num).join(", ") + "</p>" + tika;
     if (!(x.tika || []).length) tika += '<p class="quiet">' + kn("ಈ ಶ್ಲೋಕಕ್ಕೆ ಮುದ್ರಣದಲ್ಲಿ ಪ್ರತ್ಯೇಕ ವ್ಯಾಖ್ಯಾನವಿಲ್ಲ.") + "</p>";
     out += card(tr("श्रीविष्णुतीर्थीया टीका"), tika + footnotes(x, note) + (x.end_tika ? "<p class='quiet'>" + tr(x.end_tika) + "</p>" : ""), "",
-      S.notes && note ? kn("ಪ್ರತಿ ವಾಕ್ಯದ ಕೆಳಗೆ ಅದರ ಕನ್ನಡ ವಿವರಣೆ (✦) ಇದೆ.") : "");
+      S.notes && note ? kn("ಪ್ರತಿ ವಾಕ್ಯದ ಕೆಳಗೆ ಅದರ ಕನ್ನಡ ವಿವರಣೆ ಮತ್ತು ಸಮಾಸಗಳ ವಿಗ್ರಹ (✦) ಇದೆ. ಮೂಲಶ್ಲೋಕದ ಪದಗಳ ವಿಗ್ರಹ ಮೇಲಿನ ಪ್ರತಿಪದಾರ್ಥದಲ್ಲಿದೆ.") : "");
     (x.verses || []).forEach(function (l) {
       var many = x.verses.length > 1, v = page.bhagavata[l];
       out += card(tr("अन्यानि व्याख्यानानि") + " · " + tr("भागवतम्") + " " + num(l), (many && v ? verse(v.mula) : "") + commentaries(page, l, note, true));
