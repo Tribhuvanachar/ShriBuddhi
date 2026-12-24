@@ -1,0 +1,138 @@
+/* =========================================================================
+   Styles for vedanta/brahmasutra.html, on top of vyakarana-base.css and
+   ashtadhyayi.css (the reader chrome: header, hero, cards, navigator).
+   Only what this page adds lives here, under the bs- prefix, plus the g2-
+   classes the bhashya layer's own html carries (same meaning as in
+   grantha-reader.css, restated in this page's tokens).
+   ========================================================================= */
+.bs-tag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:13px;color:var(--ink);background:var(--panel);font-family:inherit}
+button.bs-tag{cursor:pointer}
+button.bs-tag:hover{border-color:var(--accent)}
+.bs-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.bs-notice{margin:12px 0 0;padding:9px 12px;border-left:3px solid var(--gold);background:var(--panel2);border-radius:0 10px 10px 0;font-size:13px;line-height:1.55;color:var(--ink)}
+.bs-toc{display:flex;gap:7px;overflow-x:auto;margin:14px 0 4px;padding-bottom:4px;scrollbar-width:thin}
+.bs-toc button{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;min-height:40px}
+.bs-toc button:hover{border-color:var(--accent);color:var(--accent)}
+
+.bs-sec{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-top:12px;scroll-margin-top:calc(var(--dge-header-h,60px) + 58px)}
+.bs-sec>summary{display:flex;align-items:baseline;gap:10px;padding:13px 15px;cursor:pointer;list-style:none;min-height:44px}
+.bs-sec>summary::-webkit-details-marker{display:none}
+.bs-sec>summary .t{font-weight:700;font-size:19px;color:var(--accent)}
+.bs-sec>summary .sub{color:var(--muted);font-size:12.5px;flex:1}
+.bs-sec>summary:after{content:"▾";color:var(--muted);transition:.2s}
+.bs-sec:not([open])>summary:after{transform:rotate(-90deg)}
+.bs-in{padding:0 15px 15px;line-height:1.7}
+.bs-en{color:var(--ink);font-size:14.5px;margin:6px 0}
+.bs-sm{color:var(--muted);font-size:13px}
+/* the explanations in Kannada, and the choice of language */
+.bs-kn{font-family:"Noto Sans Kannada","Noto Serif Kannada",Tunga,sans-serif;line-height:1.65}
+[lang="en"]+.bs-kn{display:block;margin-top:3px}
+.bs-lang{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:12px 0 0}
+.bs-lang button{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 13px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;min-height:40px}
+.bs-lang button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}
+.bs-h{font-weight:700;margin:16px 0 4px;font-size:14.5px;color:var(--accent2)}
+
+/* the divided line, and the prose-order line */
+.bs-line{font-size:clamp(19px,5vw,25px);line-height:1.9;margin:2px 0 4px;font-weight:600}
+.bs-line .sep{color:var(--muted);font-weight:400;margin:0 .35em}
+.bs-line .add{border-bottom:2px dashed var(--accent2);color:var(--accent2);font-weight:500}
+.bs-line .split{border-bottom:1px solid var(--line)}
+
+.bs-word{border-top:1px solid var(--line)}
+.bs-word>summary{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding:11px 0;cursor:pointer;list-style:none;min-height:44px}
+.bs-word>summary::-webkit-details-marker{display:none}
+.bs-word>summary .w{font-size:21px;font-weight:700}
+.bs-word>summary .k{color:var(--accent2);font-size:14.5px}
+.bs-word>summary .e{flex-basis:100%;font-size:14.5px;color:var(--ink)}
+.bs-word>summary .more{margin-left:auto;color:var(--accent);font-size:12.5px}
+.bs-word[open]>summary .more{visibility:hidden}
+.bs-word>div{padding:0 0 12px}
+.bs-part{margin:10px 0 0 4px;padding:2px 0 2px 12px;border-left:2px solid var(--line)}
+.bs-part .w{font-size:19px;font-weight:700}
+.bs-part .k{color:var(--accent2);font-size:13px;margin-left:8px}
+.bs-steps{margin:4px 0 8px;padding:0;list-style:none;font-size:16.5px}
+.bs-steps li{padding:3px 0}
+.bs-ref{font-size:12px;border:1px solid var(--line);border-radius:7px;padding:1px 7px;margin-left:5px;text-decoration:none;color:var(--accent);background:var(--panel2);white-space:nowrap;display:inline-block}
+.bs-ref:hover{border-color:var(--accent)}
+
+.bs-q{margin:9px 0;padding:0 0 0 11px;border-left:3px solid var(--tag,var(--gold))}
+.bs-q .src{border:0;background:transparent;padding:0;font:inherit;font-size:14.5px;color:var(--accent);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.bs-q .q{font-size:17.5px;line-height:1.75;white-space:pre-line}
+.bs-q .n{color:var(--muted);font-size:13.5px;line-height:1.5}
+
+/* word by word, commentary by commentary: stacked on a phone, a table when wide */
+.bs-grid{margin:10px 0 4px;border-top:1px solid var(--line)}
+.bs-gr{padding:9px 0;border-bottom:1px solid var(--line)}
+.bs-gr .gw{font-weight:700;font-size:17px}
+.bs-gr .gw .add{color:var(--accent2);border-bottom:2px dashed var(--accent2)}
+.bs-gc{font-size:16.5px;line-height:1.6}
+.bs-gc:before{content:attr(data-src);display:inline;color:var(--muted);font-size:13.5px;margin-right:7px}
+.bs-gc.none{display:none}
+.bs-gh{display:none}
+@media(min-width:760px){
+  .bs-gr,.bs-gh{display:grid;grid-template-columns:minmax(84px,.7fr) repeat(4,minmax(0,1.3fr));gap:4px 16px}
+  .bs-gh{font-size:12.5px;color:var(--muted);padding:7px 0;border-bottom:1px solid var(--line)}
+  .bs-gc:before{content:none}
+  .bs-gc.none{display:block;color:var(--muted)}
+}
+
+.bs-limb{padding:9px 0;border-top:1px dashed var(--line)}
+.bs-limb:first-of-type{border-top:0}
+.bs-limb .k{font-weight:700;color:var(--accent2)}
+.bs-limb .k small{font-weight:400;color:var(--muted);margin-left:8px;font-size:13px}
+
+.bs-cites{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.bs-cites button,.bs-cites a{border:1px solid var(--line);background:var(--panel2);border-radius:9px;padding:6px 10px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;text-decoration:none}
+.bs-cites button:hover,.bs-cites a:hover{border-color:var(--accent)}
+.bs-cites small{color:var(--muted);margin-left:4px}
+
+.bs-rel{border-top:1px solid var(--line)}
+.bs-rel>summary{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding:11px 0;cursor:pointer;min-height:44px;list-style:none}
+.bs-rel>summary::-webkit-details-marker{display:none}
+.bs-rel>summary .w{font-weight:700;font-size:17.5px}
+.bs-rel>summary .a{color:var(--muted);font-size:14px}
+.bs-rel>summary:after{content:"▾";margin-left:auto;color:var(--muted)}
+.bs-rel:not([open])>summary:after{transform:rotate(-90deg)}
+a.bs-rellink{display:flex;gap:10px;align-items:baseline;padding:11px 0;color:var(--ink);text-decoration:none;border-top:1px solid var(--line)}
+a.bs-rellink .w{font-weight:700;font-size:16px}a.bs-rellink .a{color:var(--muted);font-size:13px}a.bs-rellink .go{margin-left:auto;color:var(--accent)}
+.bs-pager{display:flex;align-items:center;gap:10px;margin:4px 0 8px;font-size:13px;color:var(--muted)}
+.bs-pager button{border:1px solid var(--line);background:var(--panel2);border-radius:9px;min-width:44px;min-height:38px;font:inherit;cursor:pointer;color:var(--ink)}
+.bs-pager button:disabled{opacity:.4;cursor:default}
+.bs-reltext{font-size:17.5px;line-height:1.8;max-height:60vh;overflow:auto;white-space:pre-line;-webkit-overflow-scrolling:touch}
+
+/* commentary navigator groups, and the units inside a card */
+.bs-group{padding:9px 13px 5px;font-size:12px;color:var(--muted);background:var(--panel2);border-bottom:1px solid var(--line)}
+.cn-row[disabled]{cursor:default;opacity:.55}
+.cn-row[disabled]:hover{background:transparent}
+.bs-unit{padding:5px 0;scroll-margin-top:calc(var(--dge-header-h,60px) + 70px)}
+.bs-unit.hit{background:color-mix(in srgb,var(--gold) 20%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 20%,transparent);border-radius:4px}
+.bs-ocr{font-size:12.5px;color:var(--muted);border:1px dashed var(--line);border-radius:9px;padding:6px 10px;margin-bottom:8px;line-height:1.5}
+.dge-head{flex-wrap:wrap}
+.dge-card{scroll-margin-top:calc(var(--dge-header-h,60px) + 58px)}
+.g2-lheading{font-weight:700;color:var(--gold);margin:8px 0 2px;font-size:15px}
+.g2-colophon{color:var(--muted);font-style:italic}
+.g2-pramana{color:var(--accent)}
+.g2-kutra{font-size:13.5px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin:0 4px;white-space:nowrap}
+a.g2-kutra{color:var(--accent);text-decoration:none}
+sup.g2-fn{color:var(--accent);font-weight:700}
+.g2-fnotes{margin:6px 0 2px;padding:6px 10px;border-left:2px solid var(--line);font-size:14.5px;color:var(--muted);line-height:1.55}
+.g2-fnotes sup{color:var(--accent);margin-right:3px}
+
+/* the sutra list */
+#dge-listModal .box{max-width:640px;max-height:86vh;display:flex;flex-direction:column;padding:16px}
+#dge-listModal h4{margin-right:30px}
+.bs-padas{display:flex;gap:6px;overflow-x:auto;padding:8px 0;flex:none}
+.bs-padas button{flex:none;border:1px solid var(--line);background:var(--panel2);border-radius:9px;min-width:46px;min-height:38px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.bs-padas button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.bs-results{overflow:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:200px}
+.bs-adh{font-weight:700;color:var(--accent2);font-size:13.5px;padding:11px 2px 4px}
+.bs-row{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:10px 4px;font:inherit;color:var(--ink);cursor:pointer;min-height:44px}
+.bs-row:hover{background:var(--panel2)}
+.bs-row.on{background:var(--panel2);box-shadow:3px 0 0 var(--accent) inset}
+.bs-row .n{color:var(--muted);font-size:12.5px;min-width:3.4em}
+.bs-row .s{font-size:18px;flex:1}
+.bs-row .st{color:var(--accent2);font-size:12px;white-space:nowrap}
+body.dge-focus .bs-toc,body.dge-focus .bs-meta{display:none}
+.deva{font-family:var(--font-sanskrit)}
+@media(max-width:560px){.bs-mid{display:none}.jump{width:74px}}
+.bs-word>summary .w,.bs-line,.bs-q .q,.bs-gc,.bs-reltext{color:var(--ink)}
