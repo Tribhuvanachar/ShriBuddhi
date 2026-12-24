@@ -3348,13 +3348,14 @@
      "tools/build_sutra_prayoga_index.py",
      "tools/chandas/build_chandas_reports.js",
      "tools/gen_library_status.py",
-     "tools/shard_backlinks.py"
+     "tools/shard_backlinks.py",
+     "tools/stamp_catalog_version.py"
     ],
     "missing_scripts": [],
     "writes": [
      "commits directly to the branch it ran on"
     ],
-    "lines": 114
+    "lines": 127
    }
   },
   "kavya-tracker.yml": {

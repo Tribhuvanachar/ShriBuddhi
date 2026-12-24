@@ -14,8 +14,12 @@
 # empty forever even after real content is merged. library.json's own path
 # per entry is already correct for every leaf either way, so it's the one
 # thing this script should trust.
-import json, os
+import json, os, sys
 from collections import defaultdict
+from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from site_parity import has_units
 
 # Probe for the nested layout by the nested path itself. The old test asked
 # whether 'data' existed, which is true exactly when the data is NOT under
@@ -137,7 +141,10 @@ for g in lib.get('granthas', []):
         n = item_count(json.load(open(fp, encoding='utf-8')))
     except Exception:
         continue
-    if n > 0 and not g.get('populated'):
+    # Counting something is not the same as having text to open. The metre
+    # database (vedanga/chandas/data.json) counts entries but has no units, so
+    # it stays unpopulated; has_units is the rule the tests hold library.json to.
+    if n > 0 and not g.get('populated') and has_units(Path(fp)):
         g['populated'] = True
         changed = True
         print(f"  populated:true -> {g['path']} ({n} items)")

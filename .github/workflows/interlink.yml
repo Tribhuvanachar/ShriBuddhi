@@ -13,7 +13,8 @@ name: DGE deep-interlink (auto, on library changes)
 #   search_index/backlinks/**               (shard_backlinks.py)
 #       verse -> "who comments on this" pointers
 #   admin/config/library-status.json            (gen_library_status.py)
-#       the Library Manager's per-section status snapshot
+#       the Library Manager's per-section status snapshot; also corrects
+#       `populated` in data/library.json, re-stamped in data/catalog-version.json
 #
 # The big corpus-search index is NOT rebuilt here: it is 330 MB, lives on
 # the search-dist branch behind a CDN pin that needs a manual bump, and
@@ -58,6 +59,11 @@ jobs:
 
       - name: Refresh library status snapshot
         run: python tools/gen_library_status.py
+      # gen_library_status.py also turns on library.json's `populated` flag for
+      # any grantha that has text but is still marked empty. The catalogue stamp
+      # has to follow library.json, or readers keep the cached older catalogue.
+      - name: Re-stamp the catalogue version
+        run: python tools/stamp_catalog_version.py
 
       # 7 Sep 2026: the two corpus indexes the reader and the vyākaraṇa pages
       # link through. Both rebuild from scratch in about a minute each.
@@ -91,13 +97,20 @@ jobs:
               data/vedanga/vyakarana/dhatu_prayoga \
               data/vedanga/chandas/reports \
               search_index/backlinks \
-              admin/config/library-status.json
+              admin/config/library-status.json \
+              data/library.json \
+              data/catalog-version.json
           if git diff --cached --quiet; then
             echo "interlink layers already current -- nothing to commit"
           else
             git commit -m "Interlink rebuild: prayoga index, dhātu occurrences, vṛtta reports, backlinks, library status" \
                        -m "Automatic (interlink.yml) after library content changed in $GITHUB_SHA."
-            git pull --rebase origin main
+            # Anything still modified here is a file a step rewrote that is not
+            # listed above. Name it in the log; --autostash keeps it from blocking
+            # the push, which is how this job failed on every run from 30 Sep to
+            # 24 Dec 2026 (library.json was rewritten and never added).
+            git diff --name-only | sed 's/^/::warning::rewritten but not committed: /'
+            git pull --rebase --autostash origin main
             git push origin HEAD:main
           fi
 
