@@ -13706,14 +13706,6 @@
       }
     },
     {
-      "path": "data/smriti_dharma/dharmashastra/chaturvarga_chintamani/data.json",
-      "populated": false,
-      "title": "Chaturvarga Chintamani",
-      "facets": {
-        "default_author": "Hemadri (Hemadripant)"
-      }
-    },
-    {
       "path": "data/smriti_dharma/dharmashastra/dayabhaga/data.json",
       "populated": true,
       "title": "Dayabhaga",
@@ -13728,8 +13720,8 @@
     },
     {
       "path": "data/smriti_dharma/dharmashastra/dharma_sindhu/data.json",
-      "populated": false,
-      "title": "Dharma Sindhu",
+      "populated": true,
+      "title": "धर्मसिन्धुः",
       "facets": {
         "default_author": "Kashinatha Upadhyaya (Kashinath Upadhyaya)"
       }
@@ -13748,14 +13740,6 @@
       }
     },
     {
-      "path": "data/smriti_dharma/dharmashastra/kalpataru/data.json",
-      "populated": false,
-      "title": "Kalpataru",
-      "facets": {
-        "default_author": "Lakshmidhara"
-      }
-    },
-    {
       "path": "data/smriti_dharma/dharmashastra/mitakshara/data.json",
       "populated": true,
       "title": "Mitakshara",
@@ -13765,8 +13749,8 @@
     },
     {
       "path": "data/smriti_dharma/dharmashastra/nirnaya_sindhu/data.json",
-      "populated": false,
-      "title": "Nirnaya Sindhu",
+      "populated": true,
+      "title": "निर्णयसिन्धुः",
       "facets": {
         "default_author": "Kamalakara Bhatta"
       }
@@ -13780,11 +13764,419 @@
       }
     },
     {
-      "path": "data/smriti_dharma/dharmashastra/smriti_chandrika/data.json",
-      "populated": false,
-      "title": "Smriti Chandrika",
+      "path": "data/smriti_dharma/dharmashastra/smriti_chandrika/samskara_kanda/data.json",
+      "populated": true,
+      "title": "स्मृतिचन्द्रिका — संस्कारकाण्डः",
       "facets": {
-        "default_author": "unspecified"
+        "default_author": "Devana Bhatta"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/smriti_chandrika/ahnika_kanda/data.json",
+      "populated": true,
+      "title": "स्मृतिचन्द्रिका — आह्निककाण्डः",
+      "facets": {
+        "default_author": "Devana Bhatta"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/smriti_chandrika/vyavahara_kanda/data.json",
+      "populated": true,
+      "title": "स्मृतिचन्द्रिका — व्यवहारकाण्डः",
+      "facets": {
+        "default_author": "Devana Bhatta"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/smriti_chandrika/shraddha_kanda/data.json",
+      "populated": true,
+      "title": "स्मृतिचन्द्रिका — श्राद्धकाण्डः",
+      "facets": {
+        "default_author": "Devana Bhatta"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/smriti_chandrika/ashaucha_kanda/data.json",
+      "populated": true,
+      "title": "स्मृतिचन्द्रिका — आशौचकाण्डः",
+      "facets": {
+        "default_author": "Devana Bhatta"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/kalpataru/brahmachari_kanda/data.json",
+      "populated": true,
+      "title": "कृत्यकल्पतरुः — ब्रह्मचारिकाण्डम्",
+      "facets": {
+        "default_author": "Lakshmidhara"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/kalpataru/grihastha_kanda/data.json",
+      "populated": true,
+      "title": "कृत्यकल्पतरुः — गृहस्थकाण्डम्",
+      "facets": {
+        "default_author": "Lakshmidhara"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/kalpataru/niyatakala_kanda/data.json",
+      "populated": true,
+      "title": "कृत्यकल्पतरुः — नियतकालकाण्डम्",
+      "facets": {
+        "default_author": "Lakshmidhara"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/kalpataru/shraddha_kanda/data.json",
+      "populated": true,
+      "title": "कृत्यकल्पतरुः — श्राद्धकाण्डम्",
+      "facets": {
+        "default_author": "Lakshmidhara"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/kalpataru/dana_kanda/data.json",
+      "populated": true,
+      "title": "कृत्यकल्पतरुः — दानकाण्डम्",
+      "facets": {
+        "default_author": "Lakshmidhara"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/kalpataru/vrata_kanda/data.json",
+      "populated": true,
+      "title": "कृत्यकल्पतरुः — व्रतकाण्डम्",
+      "facets": {
+        "default_author": "Lakshmidhara"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/kalpataru/tirthavivechana_kanda/data.json",
+      "populated": true,
+      "title": "कृत्यकल्पतरुः — तीर्थविवेचनकाण्डम्",
+      "facets": {
+        "default_author": "Lakshmidhara"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/kalpataru/pratishtha_kanda/data.json",
+      "populated": true,
+      "title": "कृत्यकल्पतरुः — प्रतिष्ठाकाण्डम्",
+      "facets": {
+        "default_author": "Lakshmidhara"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/kalpataru/shuddhi_kanda/data.json",
+      "populated": true,
+      "title": "कृत्यकल्पतरुः — शुद्धिकाण्डम्",
+      "facets": {
+        "default_author": "Lakshmidhara"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/kalpataru/rajadharma_kanda/data.json",
+      "populated": true,
+      "title": "कृत्यकल्पतरुः — राजधर्मकाण्डम्",
+      "facets": {
+        "default_author": "Lakshmidhara"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/kalpataru/vyavahara_kanda/data.json",
+      "populated": true,
+      "title": "कृत्यकल्पतरुः — व्यवहारकाण्डम्",
+      "facets": {
+        "default_author": "Lakshmidhara"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/kalpataru/moksha_kanda/data.json",
+      "populated": true,
+      "title": "कृत्यकल्पतरुः — मोक्षकाण्डम्",
+      "facets": {
+        "default_author": "Lakshmidhara"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/chaturvarga_chintamani/dana_khanda/data.json",
+      "populated": true,
+      "title": "चतुर्वर्गचिन्तामणिः — दानखण्डम्",
+      "facets": {
+        "default_author": "Hemadri (Hemadripant)"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/chaturvarga_chintamani/vrata_khanda_1/data.json",
+      "populated": true,
+      "title": "चतुर्वर्गचिन्तामणिः — व्रतखण्डम् — प्रथमो भागः",
+      "facets": {
+        "default_author": "Hemadri (Hemadripant)"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/chaturvarga_chintamani/vrata_khanda_2/data.json",
+      "populated": true,
+      "title": "चतुर्वर्गचिन्तामणिः — व्रतखण्डम् — द्वितीयो भागः",
+      "facets": {
+        "default_author": "Hemadri (Hemadripant)"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/chaturvarga_chintamani/shraddha_kalpa_1/data.json",
+      "populated": true,
+      "title": "चतुर्वर्गचिन्तामणिः — श्राद्धकल्पः — प्रथमो भागः",
+      "facets": {
+        "default_author": "Hemadri (Hemadripant)"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/chaturvarga_chintamani/shraddha_kalpa_2/data.json",
+      "populated": true,
+      "title": "चतुर्वर्गचिन्तामणिः — श्राद्धकल्पः — द्वितीयो भागः",
+      "facets": {
+        "default_author": "Hemadri (Hemadripant)"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/chaturvarga_chintamani/kala_nirnaya/data.json",
+      "populated": true,
+      "title": "चतुर्वर्गचिन्तामणिः — कालनिर्णयः",
+      "facets": {
+        "default_author": "Hemadri (Hemadripant)"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/chaturvarga_chintamani/prayashchitta_khanda/data.json",
+      "populated": true,
+      "title": "चतुर्वर्गचिन्तामणिः — प्रायश्चित्तखण्डम्",
+      "facets": {
+        "default_author": "Hemadri (Hemadripant)"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/parashara_madhaviya/achara_kanda/data.json",
+      "populated": true,
+      "title": "पराशरमाधवीयः — आचारकाण्डम्",
+      "facets": {
+        "default_author": "Madhava (Vidyaranya)"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/parashara_madhaviya/prayashchitta_kanda/data.json",
+      "populated": true,
+      "title": "पराशरमाधवीयः — प्रायश्चित्तकाण्डम्",
+      "facets": {
+        "default_author": "Madhava (Vidyaranya)"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/parashara_madhaviya/vyavahara_kanda/data.json",
+      "populated": true,
+      "title": "पराशरमाधवीयः — व्यवहारकाण्डम्",
+      "facets": {
+        "default_author": "Madhava (Vidyaranya)"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/viramitrodaya/paribhasha_prakasha/data.json",
+      "populated": true,
+      "title": "वीरमित्रोदयः — परिभाषाप्रकाशः",
+      "facets": {
+        "default_author": "Mitra Mishra"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/viramitrodaya/samskara_prakasha/data.json",
+      "populated": true,
+      "title": "वीरमित्रोदयः — संस्कारप्रकाशः",
+      "facets": {
+        "default_author": "Mitra Mishra"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/viramitrodaya/tirtha_prakasha/data.json",
+      "populated": true,
+      "title": "वीरमित्रोदयः — तीर्थप्रकाशः",
+      "facets": {
+        "default_author": "Mitra Mishra"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/viramitrodaya/rajaniti_prakasha/data.json",
+      "populated": true,
+      "title": "वीरमित्रोदयः — राजनीतिप्रकाशः",
+      "facets": {
+        "default_author": "Mitra Mishra"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/viramitrodaya/shraddha_prakasha/data.json",
+      "populated": true,
+      "title": "वीरमित्रोदयः — श्राद्धप्रकाशः",
+      "facets": {
+        "default_author": "Mitra Mishra"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/viramitrodaya/vyavahara_prakasha/data.json",
+      "populated": true,
+      "title": "वीरमित्रोदयः — व्यवहारप्रकाशः",
+      "facets": {
+        "default_author": "Mitra Mishra"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/viramitrodaya/samaya_prakasha/data.json",
+      "populated": true,
+      "title": "वीरमित्रोदयः — समयप्रकाशः",
+      "facets": {
+        "default_author": "Mitra Mishra"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/viramitrodaya/puja_prakasha/data.json",
+      "populated": true,
+      "title": "वीरमित्रोदयः — पूजाप्रकाशः",
+      "facets": {
+        "default_author": "Mitra Mishra"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/bhagavanta_bhaskara/dana_mayukha/data.json",
+      "populated": true,
+      "title": "भगवन्तभास्करः — दानमयूखः",
+      "facets": {
+        "default_author": "Nilakantha Bhatta"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/bhagavanta_bhaskara/vyavahara_mayukha/data.json",
+      "populated": true,
+      "title": "भगवन्तभास्करः — व्यवहारमयूखः",
+      "facets": {
+        "default_author": "Nilakantha Bhatta"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/bhagavanta_bhaskara/shraddha_mayukha/data.json",
+      "populated": true,
+      "title": "भगवन्तभास्करः — श्राद्धमयूखः",
+      "facets": {
+        "default_author": "Nilakantha Bhatta"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/bhagavanta_bhaskara/niti_mayukha/data.json",
+      "populated": true,
+      "title": "भगवन्तभास्करः — नीतिमयूखः",
+      "facets": {
+        "default_author": "Nilakantha Bhatta"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/bhagavanta_bhaskara/samskara_mayukha/data.json",
+      "populated": true,
+      "title": "भगवन्तभास्करः — संस्कारमयूखः",
+      "facets": {
+        "default_author": "Nilakantha Bhatta"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/bhagavanta_bhaskara/achara_mayukha/data.json",
+      "populated": true,
+      "title": "भगवन्तभास्करः — आचारमयूखः",
+      "facets": {
+        "default_author": "Nilakantha Bhatta"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/bhagavanta_bhaskara/samaya_mayukha/data.json",
+      "populated": true,
+      "title": "भगवन्तभास्करः — समयमयूखः",
+      "facets": {
+        "default_author": "Nilakantha Bhatta"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/bhagavanta_bhaskara/prayashchitta_mayukha/data.json",
+      "populated": true,
+      "title": "भगवन्तभास्करः — प्रायश्चित्तमयूखः",
+      "facets": {
+        "default_author": "Nilakantha Bhatta"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/smriti_kaustubha/data.json",
+      "populated": true,
+      "title": "स्मृतिकौस्तुभः",
+      "facets": {
+        "default_author": "Anantadeva"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/samskara_kaustubha/data.json",
+      "populated": true,
+      "title": "संस्कारकौस्तुभः",
+      "facets": {
+        "default_author": "Anantadeva"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/smriti_muktaphala/varnashrama_dharma_kanda/data.json",
+      "populated": true,
+      "title": "स्मृतिमुक्ताफलम् — वर्णाश्रमधर्मकाण्डः",
+      "facets": {
+        "default_author": "Vaidyanatha Dikshita"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/smriti_muktaphala/ahnika_kanda/data.json",
+      "populated": true,
+      "title": "स्मृतिमुक्ताफलम् — आह्निककाण्डः",
+      "facets": {
+        "default_author": "Vaidyanatha Dikshita"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/smriti_muktaphala/ashaucha_kanda/data.json",
+      "populated": true,
+      "title": "स्मृतिमुक्ताफलम् — आशौचकाण्डः",
+      "facets": {
+        "default_author": "Vaidyanatha Dikshita"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/smriti_muktaphala/shraddha_kanda/data.json",
+      "populated": true,
+      "title": "स्मृतिमुक्ताफलम् — श्राद्धकाण्डः",
+      "facets": {
+        "default_author": "Vaidyanatha Dikshita"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/smriti_muktaphala/tithi_prayashchitta_kanda/data.json",
+      "populated": true,
+      "title": "स्मृतिमुक्ताफलम् — तिथिनिर्णयः प्रायश्चित्तं च",
+      "facets": {
+        "default_author": "Vaidyanatha Dikshita"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/madana_parijata/data.json",
+      "populated": true,
+      "title": "मदनपारिजातः",
+      "facets": {
+        "default_author": "Madanapala (Vishveshvara Bhatta)"
+      }
+    },
+    {
+      "path": "data/smriti_dharma/dharmashastra/smrityarthasara/data.json",
+      "populated": true,
+      "title": "स्मृत्यर्थसारः",
+      "facets": {
+        "default_author": "Shridhara"
       }
     },
     {
