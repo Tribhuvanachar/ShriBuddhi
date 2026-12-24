@@ -137,7 +137,10 @@
     }
     return fetchJSON(BASE+"sutrapatha/data.json").then(function(d){
       state.sutras = d.items||[];
-      state.sutras.forEach(function(it){ state.byId[it.id]=it; });
+      state.sutras.forEach(function(it){
+        state.byId[it.id]=it;
+        if(!(it.adhikara_refs&&it.adhikara_refs.length)) it.adhikara_refs=parseAdhikara(it.adhikara);
+      });
       // Invert anuvritti and adhikara once: which sutras carry THIS one's
       // words forward, and how far THIS sutra's adhikara governs.
       state.sutras.forEach(function(it){
@@ -150,6 +153,16 @@
           (state.adhikaraInto[r[1]]=state.adhikaraInto[r[1]]||[]).push(it.id);
         });
       });
+    });
+  }
+  // 2,808 sutras carry their governing rules only as the raw import string
+  // "प्रत्ययः$3$1$1##परश्च$3$1$2", which used to be printed as it stands.
+  // -> [["प्रत्ययः","3.1.1"],["परश्च","3.1.2"]], the adhikara_refs shape.
+  function parseAdhikara(raw){
+    if(!raw || !/\$\d+\$\d+\$\d+/.test(raw)) return [];
+    return raw.split("##").filter(Boolean).map(function(part){
+      var m=part.match(/^(.*?)\$(\d+)\$(\d+)\$(\d+)$/);
+      return m ? [m[1].trim(), m[2]+"."+m[3]+"."+m[4]] : [part.trim(), ""];
     });
   }
   // Non-fatal, fire-and-forget: a reader browsing in plain Ashtadhyayi
@@ -372,7 +385,7 @@
     strip.innerHTML=s;
     // toggle panel: anvaya, anuvritti (backward + forward), adhikara, English
     var rows="";
-    if(row.anvaya) rows+=arow("अन्वयः · anvaya (prose order)", '<span class="'+devCls+'">'+esc(tl(row.anvaya))+'</span>');
+    if(row.anvaya) rows+=arow("अन्वयः · anvaya (prose order)", '<span class="'+devCls+'">'+esc(tl(row.anvaya.replace(/\$\d+\$\d+\$\d+/g,"")))+'</span>');
     if(row.anuvritti&&row.anuvritti.length){
       var av=row.anuvritti.map(function(a){
         return '<span class="anu-w '+devCls+'">'+esc(tl(a.word))+'</span>'
@@ -453,8 +466,42 @@
       .replace(/&lt;&lt;([\s\S]*?)>>/g, '$1')
       .replace(/&lt;ऽ([\s\S]*?)ऽ>/g, '[(परिभाषा - )$1]');
   }
+  // Bālamanoramā, Tattvabodhinī and Nyāsa were converted from an older font
+  // encoding that left a '#' before the vowel or sign it could not join:
+  // "पूर्वस#ऊत्रेण" is पूर्वसूत्रेण, "तदर्थ#ं" is तदर्थं. A bare consonant takes the
+  // vowel as its sign; everywhere else only the '#' goes. "#H" stays, since
+  // what it stood for is not certain. Runs on the raw Devanagari text.
+  var HASH_LAYERS = {balamanorama:1, tattvabodhini:1, nyasa:1};
+  var VOWEL_SIGNS = {"आ":"ा","इ":"ि","ई":"ी","उ":"ु","ऊ":"ू","ऋ":"ृ","ए":"े","ऐ":"ै","ओ":"ो","औ":"ौ"};
+  function repairHashMarks(text){
+    return text
+      .replace(/([क-ह]़?)#([आइईउऊऋएऐओऔ])/g, function(_, c, v){ return c+VOWEL_SIGNS[v]; })
+      .replace(/#(?=[\u0900-\u097F])/g, "");
+  }
+  // "[[७.२.१]]" cross-references: a tap opens that sutra. Digits may be in any
+  // Indic script by now (tl has run); every such block starts at xxx6.
+  function linkBracketRefs(escaped){
+    return escaped.replace(/(\(\s*)?\[\[\s*([^\[\]\n]{1,24}?)\s*\]\]/g, function(_, open, ref){
+      var id=ref.replace(/[\u0966-\u0D6F]/g, function(ch){
+        var n=(ch.charCodeAt(0)-6)&15; return n<10?String(n):ch; });
+      var out = state.byId[id]
+        ? '<button class="sk-ref" data-goto="'+esc(id)+'" title="open sūtra '+esc(id)+'">'+ref+'</button>'
+        : ref;
+      return open ? open+out : '('+out+')';
+    });
+  }
+  // What the English translation's own markup leaves on the page.
+  function renderInlineMarks(escaped){
+    var opens=(escaped.match(/&lt;i>/g)||[]).length, closes=(escaped.match(/&lt;\/i>/g)||[]).length;
+    return escaped
+      .replace(/_?&lt;i>/g, opens===closes?'<i>':'').replace(/&lt;\/i>_?/g, opens===closes?'</i>':'')
+      .replace(/## Footnotes/g, '<b>Footnotes</b>')
+      .replace(/&amp;##160;/g, ' ')
+      .replace(/\*{3,}/g, '<br>')
+      .replace(/\{(टे)\}/g, '$1');
+  }
   function linkSkRefs(escaped){
-    return stripLeakedMarkup(escaped)
+    return linkBracketRefs(renderInlineMarks(stripLeakedMarkup(escaped)))
       .replace(/&lt;\{SK(\d+)\}(?:&gt;|>)/g, function(_, n){
         var target=idByKaumudi(+n);
         return target
@@ -462,7 +509,13 @@
           : '<span class="sk-ref sk-ref-plain">कौमुदी-'+devnum(n)+'</span>';
       })
       .replace(/&lt;\{(उ[^}]*)\}(?:&gt;|>)/g, '<span class="sk-ref sk-ref-plain">$1</span>')
-      .replace(/&lt;\{([^}]*)\}(?:&gt;|>)/g, '$1');
+      .replace(/&lt;\{([^}]*)\}(?:&gt;|>)/g, '$1')
+      // Unpaired quote marks; not a '>' that closes a tag written above.
+      .replace(/&lt;&lt;|(?<![a-z"\/])>>/g, '');
+  }
+  function layerHTML(folder, text, isEn){
+    if(HASH_LAYERS[folder]) text=repairHashMarks(text);
+    return linkSkRefs(nl2br(esc(isEn ? text : tl(text))));
   }
   function cardHTML(folder){
     var m=META[folder], row=state.sutras[state.idx], L=state.layers[folder];
@@ -473,9 +526,8 @@
     if(!L||(!L.loaded&&L.loading)) body='<span class="dge-skel"></span><span class="dge-skel"></span><span class="dge-skel" style="width:70%"></span>';
     else if(L&&L.error) body='<span class="dge-more">could not load '+folder+'</span>';
     else { var it=L&&L.byId[row.id];
-      if(it){ body=linkSkRefs(nl2br(esc(isEn ? it.sanskrit_text : tl(it.sanskrit_text)))); hasText=true; }
+      if(it){ body=layerHTML(folder, it.sanskrit_text, isEn); hasText=true; }
       else body='<span class="dge-more">— no '+m.sub+' on this sutra —</span>'; }
-    var lic = (L&&L.byId[row.id])?('layer: '+m.sub+' · '+m.role+' · ref → sutrapatha/'+row.id):'';
     return '<article class="dge-card '+(col?'collapsed':'')+'" data-c="'+folder+'" style="--tag:'+m.tag+'">'
       +'<div class="dge-head" data-h="'+folder+'">'
       +'<span class="t '+(isEn?"":(state.script==="iast"?"":"deva"))+'">'+(isEn?m.t:tl(m.t))+'</span>'
@@ -484,8 +536,7 @@
       +'<button class="dge-kebab" data-kebab="'+folder+'" title="More actions for '+m.sub+'" aria-label="More actions for '+m.sub+'">⋮</button>'
       +'<span class="caret">▾</span></div>'
       +'<div class="dge-body" style="font-size:'+state.font+'px">'
-      +'<div class="'+devCls+'">'+body+'</div>'
-      +(lic?'<span class="dge-lic">'+lic+'</span>':'')+'</div></article>';
+      +'<div class="'+devCls+'">'+body+'</div></div></article>';
   }
   function renderLayers(){
     var box=$("#dge-layers"); box.className="dge-layers "+state.mode;
@@ -514,7 +565,10 @@
       b.addEventListener("click",function(e){
         e.stopPropagation();
         var f=b.dataset.copy, L=state.layers[f], it=L&&L.byId[state.sutras[state.idx].id];
-        if(it&&navigator.clipboard){ navigator.clipboard.writeText(it.sanskrit_text); b.textContent="✓"; setTimeout(function(){b.textContent="⧉";},900); }
+        if(it&&navigator.clipboard){ 
+          // The text as shown, not the stored text with its [[..]] marks.
+          var shown=b.closest(".dge-card").querySelector(".dge-body > div");
+          navigator.clipboard.writeText(shown ? (shown.innerText||shown.textContent) : it.sanskrit_text); b.textContent="✓"; setTimeout(function(){b.textContent="⧉";},900); }
       });
     });
     // Commentary contextual menu (critique #10's per-object-type interaction

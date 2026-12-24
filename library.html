@@ -30,7 +30,7 @@
   own drawer uses; see that file's header), anukramani_links.json for the
   catalogue bridge. There is no second list here to keep in step.
 -->
-<script src="js/path-labels.js?v=1"></script>
+<script src="js/path-labels.js?v=2"></script>
 <script src="js/vendor/sanscript-1.3.3.min.js?v=1.3.3"></script>
 <style>
   :root{--bg:#0B0907;--panel:#15110d;--panel2:#1d1711;--ink:#f0e6d6;--muted:#a3927a;
@@ -262,7 +262,7 @@ function autoLabel(seg){
 }
 function labelFor(seg, fullPath, custom){
   if (custom && custom[fullPath]) return custom[fullPath];
-  return LABELS[seg] || autoLabel(seg);
+  return LABELS[seg] || window.dgeSanskritSegName(seg) || autoLabel(seg);
 }
 
 // The go-live shelf, exactly as js/role-access.js applies it: a path is on the
@@ -298,7 +298,7 @@ function insert(root, slug, entry){
 }
 function renderNode(node, depth){
   const kids = node.kids ? Object.values(node.kids) : [];
-  kids.sort((a,b) => (a.entry?1:0)-(b.entry?1:0) || a.seg.localeCompare(b.seg));
+  kids.sort((a,b) => (a.entry?1:0)-(b.entry?1:0) || window.dgeComparePathSegs(a.seg, b.seg));
   const name = labelFor(node.seg, node.path, CUSTOM);
   // A node that is BOTH a text and a parent (a mula with sibling layers) still
   // opens as a text; its children hang below it.

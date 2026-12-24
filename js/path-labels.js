@@ -570,4 +570,103 @@ window.DGE_PATH_LABELS = {
   tika_shastrayonitvadhikaranam: 'शास्त्रयोनित्वाधिकरणम्',
   tika_tadadhigamadhikaranam: 'तदधिगमाधिकरणम्',
   tika_vaishamyanairghrinyadhikaranam: 'वैषम्यनैर्घृण्याधिकरणम्',
+  // 24 Dec 2026: every folder on the public shelf that still fell back to
+  // ASCII ("Brhatisahasra", "Sanjivini", "Translation En"). Work names are the
+  // catalogue's own Devanagari titles; the rest are the editions' own titles.
+  manimanjari: 'मणिमञ्जरी', ushaharana: 'उषाहरणम्',
+  pasandakhandana: 'पाषण्डखण्डनम्', brhatisahasra: 'बृहतीसहस्रम्',
+  purva_prabandha: 'पूर्वप्रबन्धः', paschima_prabandha: 'पश्चिमप्रबन्धः',
+  uttara_prabandha: 'उत्तरप्रबन्धः', dakshina_prabandha: 'दक्षिणप्रबन्धः',
+  venkatesha_mahatmya: 'वेङ्कटेशमाहात्म्यम्',
+  vaidika_svara_prakarana: 'वैदिकस्वरप्रकरणम्', gadya: 'गद्यभागाः',
+  upanishad_sarvasva_kannada: 'उपनिषत्सर्वस्वम् (कन्नड)',
+  amritabindu_upanishad: 'अमृतबिन्दूपनिषत्', amritanada_upanishad: 'अमृतनादोपनिषत्',
+  arunika_upanishad: 'आरुणिकोपनिषत्', atharvashikha_upanishad: 'अथर्वशिखोपनिषत्',
+  atharvashira_upanishad: 'अथर्वशिरोपनिषत्', brahma_upanishad: 'ब्रह्मोपनिषत्',
+  garbha_upanishad: 'गर्भोपनिषत्', hamsa_upanishad: 'हंसोपनिषत्',
+  jabala_upanishad: 'जाबालोपनिषत्', kaivalya_upanishad: 'कैवल्योपनिषत्',
+  kaushitaki_brahmana_upanishad: 'कौषीतकीब्राह्मणोपनिषत्',
+  maitrayani_upanishad: 'मैत्रायण्युपनिषत्', paramahamsa_upanishad: 'परमहंसोपनिषत्',
+  shvetashvatara_upanishad: 'श्वेताश्वतरोपनिषत्',
+  abhijnanashakuntala: 'अभिज्ञानशाकुन्तलम्', amarushataka: 'अमरुशतकम्',
+  bhattikavya: 'भट्टिकाव्यम्', chandomanjari: 'छन्दोमञ्जरी', charudatta: 'चारुदत्तम्',
+  dashakumaracharita: 'दशकुमारचरितम्', dasharupaka: 'दशरूपकम्',
+  dhvanyaloka: 'ध्वन्यालोकः', dutavakya: 'दूतवाक्यम्', gitagovinda: 'गीतगोविन्दम्',
+  harshacharita: 'हर्षचरितम्', janakiharana: 'जानकीहरणम्', kadambari: 'कादम्बरी',
+  kathasaritsagara: 'कथासरित्सागरः', kavyadarsha: 'काव्यादर्शः',
+  kavyalankara: 'काव्यालङ्कारः', kavyaprakasha: 'काव्यप्रकाशः',
+  madhyamavyayoga: 'मध्यमव्यायोगः', malavikagnimitra: 'मालविकाग्निमित्रम्',
+  meghaduta: 'मेघदूतम्', mrichchhakatika: 'मृच्छकटिकम्', mudrarakshasa: 'मुद्राराक्षसम्',
+  nagananda: 'नागानन्दम्', naishadhiyacharita: 'नैषधीयचरितम्',
+  natyashastra: 'नाट्यशास्त्रम्', nitishataka: 'नीतिशतकम्', panchatantra: 'पञ्चतन्त्रम्',
+  pratijnayaugandharayana: 'प्रतिज्ञायौगन्धरायणम्', priyadarshika: 'प्रियदर्शिका',
+  ratnavali: 'रत्नावली', ritusamhara: 'ऋतुसंहारम्', sahityadarpana: 'साहित्यदर्पणः',
+  shringarashataka: 'शृङ्गारशतकम्', svapnavasavadatta: 'स्वप्नवासवदत्तम्',
+  urubhanga: 'ऊरुभङ्गम्', uttararamacharita: 'उत्तररामचरितम्',
+  vairagyashataka: 'वैराग्यशतकम्', vakroktijivita: 'वक्रोक्तिजीवितम्',
+  venisamhara: 'वेणीसंहारम्',
+  anvaya: 'अन्वयः', padaccheda: 'पदच्छेदः', translation_en: 'आङ्ग्लानुवादः',
+  translation_hi: 'हिन्द्यनुवादः', jayamangala: 'जयमङ्गला', ghantapatha: 'घण्टापथः',
+  sanjivini: 'सञ्जीविनी', sarvankasha: 'सर्वङ्कषा', vallabhadeva: 'वल्लभदेवटीका',
 };
+
+// A numbered folder: "sarga_10" -> सर्गः १०. Shared by the drawer and
+// library.html, which until 24 Dec 2026 knew nothing of it and listed
+// "Sarga 1, Sarga 10, Sarga 2".
+window.DGE_NUMBERED_PREFIXES = {
+  mandala: 'मण्डलम्', kanda: 'काण्डम्', adhyaya: 'अध्यायः',
+  skandha: 'स्कन्धः', prapathaka: 'प्रपाठकः', anuvaka: 'अनुवाकः',
+  ashtaka: 'अष्टकम्', parva: 'पर्व', sarga: 'सर्गः',
+  amsha: 'अंशः', pada: 'पादः',
+  paniniya: 'पाणिनीयम्', saunakiya: 'शौनकीयम्'
+};
+
+// The Sanskrit name of one path segment, or '' when none is known. Also
+// reads a compound such as "bala_kanda_sarga_01" -> बालकाण्डम् सर्गः १.
+window.dgeSanskritSegName = function (seg) {
+  const labels = window.DGE_PATH_LABELS, prefixes = window.DGE_NUMBERED_PREFIXES;
+  if (Object.prototype.hasOwnProperty.call(labels, seg)) return labels[seg];
+  const m = String(seg || '').match(/^(?:(.+)_)?([a-z]+)_(\d+)$/i);
+  const unit = m && prefixes[m[2].toLowerCase()];
+  if (!unit) return '';
+  const head = m[1] ? labels[m[1]] : '';
+  if (m[1] && !head) return '';
+  const num = String(parseInt(m[3], 10)).replace(/\d/g, d => '०१२३४५६७८९'[+d]);
+  return (head ? head + ' ' : '') + unit + ' ' + num;
+};
+
+// Parts that have an order of their own, which the alphabet does not give.
+const DGE_PART_ORDER = [
+  ['bala_kanda', 'ayodhya_kanda', 'aranya_kanda', 'kishkindha_kanda',
+    'sundara_kanda', 'yuddha_kanda', 'uttara_kanda'],
+  ['paschima_prabandha', 'uttara_prabandha', 'purva_prabandha', 'dakshina_prabandha']
+];
+
+// "sarga_2" before "sarga_10", बालकाण्डम् before अयोध्याकाण्डम्; else by name.
+window.dgeComparePathSegs = function (x, y) {
+  for (const order of DGE_PART_ORDER) {
+    const at = s => order.findIndex(o => s === o || s.indexOf(o + '_sarga_') === 0);
+    const ax = at(x), ay = at(y);
+    if (ax >= 0 && ay >= 0 && ax !== ay) return ax - ay;
+  }
+  const mx = x.match(/^(.*?)(\d+)$/), my = y.match(/^(.*?)(\d+)$/);
+  if (mx && my && mx[1] === my[1]) return parseInt(mx[2], 10) - parseInt(my[2], 10);
+  return x.localeCompare(y);
+};
+
+// A title that still carries Latin letters ("Raghavendra Vijaya सर्गः 1",
+// "मेघदूतम् — Anvaya") is rebuilt from the path as "<work> — <part>", but only
+// when both halves have a Sanskrit name; otherwise the title stands as it is.
+window.dgeSanskritTitle = function (slug, title) {
+  if (title && !/[A-Za-z\u00C0-\u024F\u1E00-\u1EFF]/.test(title)) return title;
+  const segs = String(slug || '').split('/');
+  const part = window.dgeSanskritSegName(segs[segs.length - 1]);
+  if (!part) return title;
+  if (segs.length < 2) return part;
+  // A work with a name of its own needs no category in front of it.
+  const isPart = /\d$/.test(segs[segs.length - 1]) || DGE_LAYER_SEG.test(segs[segs.length - 1]);
+  if (!isPart) return part;
+  const work = window.dgeSanskritSegName(segs[segs.length - 2]);
+  return work ? work + ' — ' + part : title;
+};
+const DGE_LAYER_SEG = /^(mula|anvaya|padaccheda|translation_(en|hi)|jayamangala|ghantapatha|sanjivini|sarvankasha|vallabhadeva|gadya)$/;

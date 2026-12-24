@@ -721,6 +721,28 @@ function dgeBuildBhagavataRefLink(bhagavataRef, references) {
   return { url, label: `भा. ${bhagavataRef.skandha}.${bhagavataRef.adhyaya}.${bhagavataRef.verse}` };
 }
 
+// One card of a layer file that carries no verse line of its own. The
+// text is shown once, as the card's text, not repeated as a commentary pill.
+function dgeLayerOnlyUnit(v, chapter, data) {
+  const blocks = (v.bhashya || [])
+    .filter(b => b && b.text)
+    .map(b => {
+      const key = String(b.commentator || '').toLowerCase();
+      return DGE_COPYRIGHT_GATED_COMMENTARY_KEYS[key] && !dgeGatedCommentaryViewer() ? '' : b.text;
+    })
+    .filter(Boolean);
+  const text = v.artha || blocks.join('\n\n');
+  return {
+    markup: data.markup || '',
+    sa: dgeStripEditionMarkers(dgeSanitizeVedicAccents(text)),
+    vedicId: chapter.reference ? (chapter.reference + (v.number != null ? ' \u00B7 ' + v.number : '')) : '',
+    unitId: chapter.id || '',
+    unitNo: v.number != null ? String(v.number) : '',
+    commentaries: {},
+    geminiEnrichment: v.gemini_enrichment || null
+  };
+}
+
 function dgeNormalizeGranthaData(data, granthaTitle) {
   if (!data) return data;
   // Already the expected shape (e.g. PNS) -- but NOT nothing to do. This
@@ -906,9 +928,21 @@ function dgeNormalizeGranthaData(data, granthaTitle) {
     const availableCommentaries = {};
     let n = 0;
     let shlokasWithCommentaries = 0;
+    // A kāvya layer opened on its own (Raghuvaṃśa anvaya, Sañjīvinī, ...)
+    // has no verse line anywhere: importers leave sanskrit_text empty and
+    // put the layer's words in artha or bhashya[]. Those files rendered as a
+    // page of empty cards. When NO unit in the file has a verse line, the
+    // layer's own words are the text to show. Decided per file, never per
+    // unit, so a verse missing from a mūla is not replaced by its gloss.
+    const isLayerOnly = !data.items.some(chapter =>
+      (chapter.shlokas || []).some(v => v.sanskrit_text || v.sa));
     data.items.forEach(chapter => {
       (chapter.shlokas || []).forEach(v => {
         n++;
+        if (isLayerOnly) {
+          shlokas[n] = dgeLayerOnlyUnit(v, chapter, data);
+          return;
+        }
         // shlokas[].bhashya[] is [{commentator, text, language, source}] per
         // schemas.json; artha is the plain translation. Both are folded into
         // the same flat 'commentaries' dict the branch below builds, so a
@@ -1794,7 +1828,9 @@ window.renderStotraChrome = function() {
 
   const titleEl = document.getElementById('stotraTitle');
   if (titleEl) {
-    titleEl.innerHTML = doTranslit(window.stotraData.metadata.title);
+    const ownTitle = window.stotraData.metadata.title;
+    titleEl.innerHTML = doTranslit(typeof window.dgeSanskritTitle === 'function'
+      ? window.dgeSanskritTitle(window.currentGranthaSlug, ownTitle) : ownTitle);
   }
 
   const rangeStart = document.getElementById('rangeStart');
