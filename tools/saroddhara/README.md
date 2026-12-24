@@ -41,3 +41,23 @@ Rules: every verse is matched to the Madhva Bhāgavata already in DGE (`bhagavat
 reference (±3) and, when that fails, by text search over the whole Bhāgavata; verified matches take the DGE text as
 canonical and keep the OCR in `ocr`. Recovery of verses the tagger missed is limited to the deficit the printed index
 shows per prakaraṇa (the commentary quotes Bhāgavata verses constantly). No Gemini call anywhere.
+
+## The study reader (`saroddhara/index.html`)
+
+One shloka to a page, in the printed order: the shloka, Visnutirtha's tika and the print's footnotes, the
+Bhagavata verses quoted in them, and the other commentaries on the same verse. Study notes, where written, open
+with the ✦ button. The page reads `data/Tattvavada/Itara/Bhagavata_Saroddhara/study/`, not the older layers.
+
+```
+python3 tools/saroddhara/build_study.py           → study/index.json, study/prakarana_01..31.json (never touches notes/)
+python3 tools/saroddhara/build_study.py --check   → says whether the files are what the inputs give
+python3 tools/saroddhara/check_notes.py           → holds every study/notes/NNN.json against the text it explains
+```
+
+* `study_shlokas.json` is the list of the 367 shlokas and where each is printed. The print counts them; nothing is inferred.
+* `study_readings.json` settles every place where the two readings of the pages differ. `doubtful: true` means the
+  scanned page still has to be looked at, and the reader shows that word as doubtful.
+* `study/notes/NNN.json` is AI-assisted writing, one file to a shloka (000 is the mangalacharana), and is shown as
+  that. A commentator's words appear in a note only under `said` or a `vigraha` with its `work`, and the check fails
+  if they are not in that commentary word for word. Where no commentary gives a derivation the note says so.
+* What the pages corrected, and what still needs a look: `docs/SARODDHARA_CORRECTIONS.md`.

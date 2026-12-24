@@ -1,0 +1,53 @@
+/* Bhagavata Saroddhara reader. Colours, bars and cards come from kavya.css. */
+.saro{max-width:820px}
+.saro .pickers select{flex:1 1 150px;min-width:0;max-width:100%}
+.saro .pickers .jump{margin-left:0}
+.notes-toggle{width:100%;margin-top:8px;padding:10px 14px;border-style:dashed;border-color:var(--ai);
+  color:var(--ai);white-space:normal;font-size:.92rem;border-radius:var(--radius)}
+.notes-toggle[aria-pressed="true"]{background:var(--ai);border-color:var(--ai);color:#fff}
+[data-theme="dark"] .notes-toggle[aria-pressed="true"]{color:#15130f}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);margin:14px 0;padding:14px 16px;overflow-wrap:anywhere}
+.card.ai{border-color:var(--ai);border-style:dashed}
+.card > h2{margin:0 0 8px;font-size:1.02em;line-height:1.5;color:var(--accent)}
+.card.ai > h2{color:var(--ai)}
+.card h3{margin:16px 0 4px;font-size:.95em;color:var(--muted);line-height:1.5}
+.card h2 small,.card h3 small{display:block;font-weight:400;font-size:.8em;color:var(--muted)}
+.where{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:.86em;color:var(--muted)}
+.where b{font-size:1.35em;color:var(--accent)}
+.shloka{font-size:1.2em;line-height:2;margin:10px 0 0;text-align:center}
+.shloka span{display:block}
+.quiet{color:var(--muted);font-size:.88em;margin:8px 0 0;line-height:1.65}
+.card p{margin:0 0 6px}
+.said-line{margin:0}
+.explained{border-left:3px solid var(--ai);padding:1px 0 1px 10px;margin:4px 0 14px;font-size:.96em}
+.mark{font-size:.7em;vertical-align:super;line-height:0;color:var(--accent);text-decoration:none;padding:0 3px}
+.foot{font-size:.94em;border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.quoted{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;margin:8px 0 14px;background:var(--bg)}
+.quoted > summary,.work > summary{cursor:pointer;padding:9px 12px;font-size:.93em;line-height:1.55}
+.quoted > .in{padding:0 12px 10px}
+.quoted .shloka{font-size:1.08em}
+.work{border-top:1px solid var(--line)}
+.work > summary{padding:11px 0;color:var(--accent);font-weight:700}
+.work > summary small{font-weight:400;color:var(--muted);margin-left:6px}
+.anvaya{line-height:2;font-size:1.06em}
+.anvaya .added{color:var(--ai)}
+.word{border-top:1px solid var(--line);padding:12px 0 6px}
+.word > .pada{font-weight:700;font-size:1.12em;line-height:1.5}
+.word > .pada small{font-weight:400;font-size:.7em;color:var(--ai)}
+.word .sense{margin:2px 0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+.tags span{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:1px 8px;font-size:.82em;line-height:1.6}
+.word h4{margin:10px 0 2px;font-size:.84em;color:var(--muted);font-weight:700}
+.word .item{margin:0 0 8px;padding-left:10px;border-left:2px solid var(--line)}
+.word .item > div{line-height:1.65}
+.sutra{display:block;font-size:.82em;color:var(--muted);line-height:1.6}
+.from{font-size:.8em;color:var(--accent)}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:.93em}
+.diff b{color:var(--muted);font-size:.86em}
+@media (max-width:560px){
+  .card{padding:12px 12px}
+  .shloka{font-size:1.08em;line-height:1.9}
+  .top .row{padding:8px 10px;gap:6px}
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="sa" data-theme="light">
+<head>
+<meta charset="utf-8">
+<!-- Guru Vandana guard: bounces anyone arriving by bookmark or deep link
+     back to the vandana at the site root. Must stay the first script here. -->
+<script src="../js/vandana-guard.js?v=2"></script>
+<script src="../js/contact-email.js?v=1"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>श्रीमद्भागवतसारोद्धारः — DGE</title>
+<meta name="description" content="Bhagavata Saroddhara: every shloka with Vishnu Tirtha's commentary, the other commentaries on the same Bhagavata verse, and Kannada study notes.">
+<link rel="stylesheet" href="../css/kavya.css">
+<link rel="stylesheet" href="../css/saroddhara.css?v=1">
+<!-- Genie favicon -- the round Brahmana murti (gopichandana urdhvapundra, angara, akshata), cropped from the Genie avatar itself; project-lead ask. Root /favicon.ico covers auto-discovery. -->
+<link rel="icon" type="image/png" sizes="48x48" href="../images/genie/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../images/genie/favicon-192.png">
+<link rel="apple-touch-icon" href="../images/genie/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="top">
+  <div class="row">
+    <dge-breadcrumb label="भागवतसारोद्धारः" deva home-href="index.html" class="brand"><a href="index.html" title="DGE Home">⌂ DGE</a><span aria-hidden="true">›</span><span class="deva">भागवतसारोद्धारः</span></dge-breadcrumb>
+    <div class="seg" role="group" aria-label="Script">
+      <button type="button" data-script="kn">ಕನ್ನಡ</button>
+      <button type="button" data-script="deva">देव</button>
+      <button type="button" data-script="iast">IAST</button>
+    </div>
+    <button class="btn" id="smaller" type="button" aria-label="Smaller text">A−</button>
+    <button class="btn" id="bigger"  type="button" aria-label="Larger text">A+</button>
+    <button class="btn" id="theme"   type="button" aria-label="Toggle dark mode">◐</button>
+  </div>
+</header>
+
+<main class="wrap saro">
+  <div class="pickers">
+    <label class="sr" for="prakaranaSel">Prakarana</label>
+    <select class="btn" id="prakaranaSel"></select>
+    <label class="sr" for="shlokaSel">Shloka</label>
+    <select class="btn" id="shlokaSel"></select>
+    <form class="jump" id="jumpForm">
+      <label class="sr" for="jumpInput">Shloka number</label>
+      <input id="jumpInput" placeholder="17 / 2.1" inputmode="decimal">
+      <button class="btn" type="submit" aria-label="Go">→</button>
+    </form>
+  </div>
+  <button class="btn notes-toggle" id="notes" type="button" aria-pressed="false"></button>
+  <section id="page" aria-live="polite"></section>
+</main>
+
+<footer class="pager">
+  <button class="btn" id="prev" type="button">← पूर्वम्</button>
+  <span class="unit" id="unitNow"></span>
+  <button class="btn" id="next" type="button">अग्रिमम् →</button>
+</footer>
+
+<!-- Phase 6 of the frontend redesign: <dge-footer> (dge-shell.js) -- same
+     link sets/behavior as site-footer.js, see that file's own header comment. -->
+<dge-footer class="site-footer-links"><a class="footer-link" href="../index.html#architect">About Us</a><span class="footer-sep">·</span><a class="footer-link" href="mailto:sanatanavidyagurukulam@gmail.com">Contact Us</a><span class="footer-sep">·</span><a class="footer-link" href="https://github.com/Tribhuvanachar/Jagat/blob/main/LICENSE" target="_blank" rel="noopener">License</a><span class="footer-sep">·</span><button class="footer-link" onclick="window.dgeShowTermsNotice()">Terms &amp; Conditions</button></dge-footer>
+
+<script src="../js/dge-shell.js?v=1"></script>
+<script src="../js/dge-breadcrumb.js?v=1"></script>
+<script src="../js/saroddhara.js?v=1"></script>
+<!-- 7 Sep 2026: same reader copy/right-click guard as index.html (admins exempt). -->
+<script src="../js/copy-guard.js?v=2"></script>
+</body>
+</html>
