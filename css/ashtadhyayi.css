@@ -101,7 +101,6 @@
   .dge-body{padding:2px 15px 15px;line-height:1.75}
   .dge-layers.compare .dge-body{overflow:auto}
   .dge-card.collapsed .dge-body{display:none}
-  .dge-lic{display:block;margin-top:12px;font-size:11px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
   .dge-more{color:var(--accent);font-style:italic}
   .dge-skel{display:block;height:12px;margin:9px 0;border-radius:6px;background:linear-gradient(90deg,var(--panel2),var(--line),var(--panel2));background-size:200% 100%;animation:sk 1.2s infinite}
   @keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}

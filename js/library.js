@@ -27,13 +27,9 @@ const DGE_PATH_LABELS = window.DGE_PATH_LABELS || {};
 
 // Numbered folders, e.g. "mandala_07". The prefix is Devanagari (so it
 // transliterates with everything else) and the numeral is converted to
-// the matching script's digits by the same engine.
-const DGE_NUMBERED_PREFIXES = {
-  mandala: 'मण्डलम्', kanda: 'काण्डम्', adhyaya: 'अध्यायः',
-  skandha: 'स्कन्धः', prapathaka: 'प्रपाठकः', anuvaka: 'अनुवाकः',
-  ashtaka: 'अष्टकम्', parva: 'पर्व', sarga: 'सर्गः',
-  amsha: 'अंशः', pada: 'पादः'
-};
+// the matching script's digits by the same engine. The table is in
+// js/path-labels.js, beside the names, so library.html reads the same one.
+const DGE_NUMBERED_PREFIXES = window.DGE_NUMBERED_PREFIXES || {};
 
 const DGE_DEVA_DIGITS = ['०','१','२','३','४','५','६','७','८','९'];
 function dgeDevaNum(n) {
@@ -286,10 +282,8 @@ function dgeToActiveScript(devaText) {
 }
 
 function dgeAutoLabel(seg) {
-  const m = seg.match(/^([a-z]+)_(\d+)$/i);
-  if (m && DGE_NUMBERED_PREFIXES[m[1].toLowerCase()]) {
-    return DGE_NUMBERED_PREFIXES[m[1].toLowerCase()] + ' ' + dgeDevaNum(parseInt(m[2], 10));
-  }
+  const known = window.dgeSanskritSegName ? window.dgeSanskritSegName(seg) : '';
+  if (known) return known;
   // No Sanskrit name known — plain ASCII, left as-is by dgeToActiveScript.
   return seg.split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 }
@@ -328,9 +322,7 @@ function dgeCompareSlugs(a, b) {
     if (x === undefined) return -1;
     if (y === undefined) return 1;
     if (x === y) continue;
-    const mx = x.match(/^(.*?)(\d+)$/), my = y.match(/^(.*?)(\d+)$/);
-    if (mx && my && mx[1] === my[1]) return parseInt(mx[2], 10) - parseInt(my[2], 10);
-    return x.localeCompare(y);
+    return window.dgeComparePathSegs(x, y);
   }
   return 0;
 }
@@ -632,8 +624,10 @@ window.openLibraryModal = async function() {
       // no Devanagari to transliterate -- an admin override is always
       // authoritative and skips this entirely.
       const hasDeva = g.title && /[ऀ-ॿ]/.test(g.title);
+      // A half-Latin title ("Raghavendra Vijaya सर्गः 1") is rebuilt from the
+      // path names; see dgeSanskritTitle in js/path-labels.js.
       const rawTitle = custom !== undefined ? custom
-        : (hasDeva ? g.title : dgeGranthaAutoTitle(realSlug));
+        : window.dgeSanskritTitle(realSlug, hasDeva ? g.title : dgeGranthaAutoTitle(realSlug));
       return { slug, realSlug, title: dgeToActiveScript(dgeLocalizeNumerals(rawTitle)), addedAt: g.addedAt || null, facets: g.facets || null, populated: !!g.populated };
     }).filter(e => !dgeIsHiddenPath(e.slug)),
     layerManifest);
