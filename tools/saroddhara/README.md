@@ -51,7 +51,7 @@ with the ✦ button. The page reads `data/Tattvavada/Itara/Bhagavata_Saroddhara/
 ```
 python3 tools/saroddhara/build_study.py           → study/index.json, study/prakarana_01..31.json (never touches notes/)
 python3 tools/saroddhara/build_study.py --check   → says whether the files are what the inputs give
-python3 tools/saroddhara/check_notes.py           → holds every study/notes/NNN.json against the text it explains
+python3 tools/saroddhara/check_notes.py [n ...]   → holds study/notes/NNN.json (all, or the ones named) against the text
 ```
 
 * `study_shlokas.json` is the list of the 367 shlokas and where each is printed. The print counts them; nothing is inferred.
@@ -63,4 +63,7 @@ python3 tools/saroddhara/check_notes.py           → holds every study/notes/NN
 * A sentence of a commentary is `[first words, Kannada]`, and where it holds compounds a third item lists them:
   `{sa, steps: [[vigraha, name], …], kn, sutras?}`. These vigrahas are worked out here and the reader says so. The
   verse's own compounds are under its words, and a participle with only a prefix is not listed as a compound.
+* A Bhagavata verse quoted in the tika has its own padaccheda, anvaya and words under `quoted[loc]`, and its
+  commentaries under `commentaries[loc]`. One that is itself a shloka of this book is not explained twice; the reader
+  links to it.
 * What the pages corrected, and what still needs a look: `docs/SARODDHARA_CORRECTIONS.md`.

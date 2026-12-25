@@ -222,7 +222,9 @@
         var v = page.bhagavata[q.loc], sub = note && note.quoted && note.quoted[q.loc];
         if (seen[q.loc]) return "";
         seen[q.loc] = 1;
+        var own = S.index.shlokas.filter(function (s) { return s.loc === q.loc; })[0];
         return '<details class="quoted"><summary>' + kn("ಇಲ್ಲಿ ಉದ್ಧರಿಸಿದ ಭಾಗವತಶ್ಲೋಕ ") + num(q.loc) + '</summary><div class="in">' + (v ? verse(v.mula) : "") +
+          (own && own.n !== x.n ? '<p class="quiet">' + kn("ಇದು ಈ ಗ್ರಂಥದ್ದೇ ಶ್ಲೋಕ: ") + '<a href="#' + own.n + '">' + num(own.n) + " (" + num(own.no) + ")</a></p>" : "") +
           (S.notes && sub ? study(sub) : "") + commentaries(page, q.loc, note, false) + "</div></details>";
       }).join("");
     });

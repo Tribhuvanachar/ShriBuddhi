@@ -122,16 +122,31 @@ def take_apart_a_compound_that_is_not_there(n): _compound(n)["sa"] = "गजा�
 def drop_a_vigraha(n): _compound(n)["steps"] = []
 def drop_the_name_of_a_compound(n): _compound(n)["steps"][0][1] = ""
 def shorten(n): n["summary_kn"][0] += "…"
+def name_the_wrong_case(n): next(w for w in n["words"] if w["rupa"][-1] == "4.1")["rupa"][-1] = "3.1"
 
 
 @pytest.mark.parametrize("spoil", [
     drop_a_tika_line, swap_two_tika_lines, empty_an_explanation, drop_a_commentary, drop_a_footnote_line,
     drop_a_word, drop_an_anvaya_word, drop_a_form, put_words_in_a_commentators_mouth, misnumber_a_sutra,
     leave_devanagari_in_the_kannada, take_apart_a_compound_that_is_not_there, drop_a_vigraha,
-    drop_the_name_of_a_compound, shorten], ids=lambda f: f.__name__)
+    drop_the_name_of_a_compound, shorten, name_the_wrong_case], ids=lambda f: f.__name__)
 def test_the_check_catches(spoil, first):
     note, page, shloka, sutra = first
     assert check_notes.check(note, page, shloka, sutra) == []
     note = copy.deepcopy(note)
     spoil(note)
     assert check_notes.check(note, page, shloka, sutra), "a spoiled note passed"
+
+
+def test_a_quoted_verse_is_studied_in_its_place(pages, first):
+    sutra = first[3]
+    page, shloka, own = pages[0], pages[0]["shlokas"][4], {v for p in pages for s in p["shlokas"] for v in s.get("verses", [])}
+    note = load("notes/005.json")
+    assert check_notes.check(note, page, shloka, sutra, own) == []
+    for spoil in (lambda n: n["quoted"].clear(),
+                  lambda n: n["quoted"]["1.4.30"]["words"].pop(0),
+                  lambda n: n["commentaries"].pop("1.4.30"),
+                  lambda n: _word(n["quoted"]["1.4.30"], "said")["said"][0].update(sa="कल्पितं वचनम्")):
+        bad = copy.deepcopy(note)
+        spoil(bad)
+        assert check_notes.check(bad, page, shloka, sutra, own), "a spoiled quotation passed"
