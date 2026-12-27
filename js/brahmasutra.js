@@ -1,5 +1,5 @@
 /* ==========================================================================
- * DGE · Brahma Sutra module  v1.1.0   (page: vedanta/brahmasutra.html)
+ * DGE · Brahma Sutra module  v1.2.0   (page: vedanta/brahmasutra.html)
  *
  * One page per sutra, all 564: the sutra with its section (adhikarana), the
  * word study where one is prepared, every commentary held in
@@ -202,6 +202,7 @@
     h += a.into.length ? a.into.map(carried).join("") : '<div class="bs-en">' + (a.into_note ? ex(a, "into_note") : "Nothing is carried in.") + "</div>";
     if ((a.onward || []).length) h += '<div class="bs-h">Onward from this sutra</div>' + a.onward.map(carried).join("");
     h += '<div class="bs-h deva">अध्याहारः <span class="bs-sm">words supplied to complete the sentence</span></div>';
+    if (d.adhyahara_note) h += '<div class="bs-en">' + ex(d, "adhyahara_note") + "</div>";
     h += (d.adhyahara || []).map(function (x) {
       return '<div class="bs-limb"><span class="k deva">[' + esc(x.w) + ']<small>with ' + esc(x["with"]) + '</small></span><div class="bs-en">' + ex(x) + "</div>" + steps(x.steps) + quotes(x.quotes) + "</div>";
     }).join("");
@@ -213,17 +214,23 @@
       '</small><div class="bs-en">' + ex(x) + "</div>" + quotes(x.quotes) + "</div>";
   }
   function secAnvaya(d) {
-    var A = d.anvaya, add = {};
-    A.tokens.forEach(function (t) { if (t.k === "a") add[t.w] = 1; });
+    var A = d.anvaya, add = {}, any = {};
+    A.tokens.forEach(function (t) { any[t.k] = 1; if (t.k === "a" || t.k === "c") add[t.w] = t.k; });
+    // k: "a" supplied, "c" carried down from an earlier sutra, "s" taken out of a compound
+    function mark(w, k, from) {
+      return k === "c" ? '<span class="carry" title="carried down' + (from ? " from " + esc(from) : "") + '">' + esc(w) + (from ? "<sup>" + esc(from) + "</sup>" : "") + "</span>"
+        : '<span class="add" title="supplied">[' + esc(w) + "]</span>";
+    }
     var h = '<div class="bs-line deva">' + A.tokens.map(function (t) {
-      return t.k === "a" ? '<span class="add" title="supplied">[' + esc(t.w) + "]</span>" : '<span' + (t.k === "s" ? ' class="split" title="taken out of the compound"' : "") + ">" + esc(t.w) + "</span>";
+      return add[t.w] ? mark(t.w, t.k, t.from) : '<span' + (t.k === "s" ? ' class="split" title="taken out of the compound"' : "") + ">" + esc(t.w) + "</span>";
     }).join(" ") + "</div>";
-    h += '<div class="bs-sm">[ ] and a dashed line mark a word that is not in the sutra but is supplied.</div><div class="bs-en">' + ex(A) + "</div>";
+    h += '<div class="bs-sm">' + [any.a && "[ ] and a dashed line mark a word that is not in the sutra but is supplied.",
+      any.c && "A solid line and a small number mark a word carried down from that earlier sutra."].filter(Boolean).join(" ") + '</div><div class="bs-en">' + ex(A) + "</div>";
     if (A.rows) {
       h += '<div class="bs-h">Each word as the commentators gloss it</div><div class="bs-grid"><div class="bs-gh deva"><span></span>' +
         A.columns.map(function (c) { return "<span>" + esc(c.t) + "</span>"; }).join("") + "</div>";
       h += A.rows.map(function (r) {
-        return '<div class="bs-gr deva"><div class="gw">' + (add[r.w] ? '<span class="add">[' + esc(r.w) + "]</span>" : esc(r.w)) + "</div>" + r.c.map(function (c, i) {
+        return '<div class="bs-gr deva"><div class="gw">' + (add[r.w] ? mark(r.w, add[r.w]) : esc(r.w)) + "</div>" + r.c.map(function (c, i) {
           return '<div class="bs-gc' + (c ? "" : " none") + '" data-src="' + esc(A.columns[i].t) + '">' + (c ? esc(c.q) : "–") + "</div>"; }).join("") + "</div>";
       }).join("") + "</div>";
     }

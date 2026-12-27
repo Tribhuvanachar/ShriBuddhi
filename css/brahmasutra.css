@@ -36,6 +36,8 @@ button.bs-tag:hover{border-color:var(--accent)}
 .bs-line{font-size:clamp(19px,5vw,25px);line-height:1.9;margin:2px 0 4px;font-weight:600}
 .bs-line .sep{color:var(--muted);font-weight:400;margin:0 .35em}
 .bs-line .add{border-bottom:2px dashed var(--accent2);color:var(--accent2);font-weight:500}
+.bs-line .carry,.bs-gr .gw .carry{border-bottom:2px solid var(--gold)}
+.bs-line .carry sup{font-size:.5em;color:var(--muted);margin-left:.15em}
 .bs-line .split{border-bottom:1px solid var(--line)}
 
 .bs-word{border-top:1px solid var(--line)}
