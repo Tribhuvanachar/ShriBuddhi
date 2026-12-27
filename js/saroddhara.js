@@ -210,7 +210,7 @@
     var said = [];
     if (x.printed_ref && x.loc && x.printed_ref !== x.loc) said.push(kn("ಮುದ್ರಣದಲ್ಲಿ ಕೊಟ್ಟ ಸ್ಥಾನ ") + num(x.printed_ref) + kn(". ಈ ಸಂಗ್ರಹದ ಭಾಗವತದಲ್ಲಿ ಇದೇ ಶ್ಲೋಕ ") + num(x.loc) + kn(" ಆಗಿದೆ."));
     if (!x.printed_ref) said.push(kn("ಮುದ್ರಣದಲ್ಲಿ ಈ ಶ್ಲೋಕದ ಭಾಗವತಸ್ಥಾನವನ್ನು ಕೊಟ್ಟಿಲ್ಲ."));
-    if (x.other_text) said.push(kn("ಈ ಶ್ಲೋಕವು ಈ ಸಂಗ್ರಹದ ಮಾಧ್ವ ಭಾಗವತ ಪಾಠದಲ್ಲಿ ಸಿಗಲಿಲ್ಲ."));
+    if (x.other_text) said.push(kn("ಈ ಶ್ಲೋಕವು ಈ ಸಂಗ್ರಹದ ಮಾಧ್ವ ಭಾಗವತ ಪಾಠದಲ್ಲಿ ಸಿಗಲಿಲ್ಲ.") + (x.in_tika ? kn(" ವ್ಯಾಖ್ಯಾನಕಾರರು ಇದನ್ನು ") + num(x.in_tika) + kn(" ಎಂಬಲ್ಲಿ ವ್ಯಾಖ್ಯಾನಿಸಿದ್ದಾರೆ.") : ""));
     if (page.n === 1 && x.n <= 2) said.push(kn("ಮುದ್ರಣದಲ್ಲಿ ಮೊದಲ ಪ್ರಕರಣದ ಶೀರ್ಷಿಕೆಯು ಎರಡನೆಯ ಶ್ಲೋಕದ ನಂತರ ಬರುತ್ತದೆ."));
     out += '<div class="card">' + head + verse(x.mula) + (x.end_mula ? "<p class='quiet'>" + tr(x.end_mula) + "</p>" : "") + said.map(function (s) { return '<p class="quiet">' + s + "</p>"; }).join("") + "</div>";
     if (S.notes && !note) out += '<div class="card ai"><p>' + kn("ಈ ಶ್ಲೋಕದ ಅಧ್ಯಯನ ಟಿಪ್ಪಣಿ ಇನ್ನೂ ಬರೆದಿಲ್ಲ.") + "</p></div>";

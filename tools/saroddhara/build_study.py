@@ -424,7 +424,8 @@ def segments(text, head):
                 break
             buf.append(l)
             m = list(NUMBER.finditer(l))
-            if m and len(l.rstrip(' )\'’”"')) - m[-1].end() <= 1:
+            # "।। २० ।। (६)": a second count in brackets may follow the verse number
+            if m and len(re.sub(r'\s*\([०-९0-9]+\)\s*$', '', l).rstrip(' )\'’”"')) - m[-1].end() <= 1:
                 xs = [int(x) for x in re.findall(r'\d+', m[-1][1].translate(DIG))]
                 run = re.search('[–—-]', m[-1][1]) and len(xs) == 2 and 0 < xs[1] - xs[0] < 25
                 nums = set(range(xs[0], xs[1] + 1)) if run else set(xs)
@@ -487,6 +488,11 @@ class Commentaries:
                     return [body]
         return []
 
+    # Two tikas print 5.3 cut into more, shorter passages than this moola: its verse -> their numbers,
+    # matched by the words each passage explains.
+    TIKA_NUMBERS = {(5, 3): {3: (3, 4), 4: (5, 6), 5: (7,), 6: (8, 9), 7: (10,), 8: (11,), 9: (12,),
+                             10: (13,), 11: (14, 15), 12: (16,), 13: (17,)}}
+
     def on(self, k):
         out = [dict(work='tatparya_nirnaya', text=sentences(t.replace('\n', ' '))) for t in self.tatparya(k)]
         for t, name, author, head in COMMENTARIES:
@@ -495,6 +501,13 @@ class Commentaries:
             if (t, k[:2]) not in self.seg:
                 self.seg[(t, k[:2])] = segments(self.units[t][k[:2]], head)
             seg = self.seg[(t, k[:2])]
+            fixed = self.TIKA_NUMBERS.get(k[:2], {}).get(k[2])
+            if fixed:
+                text = '\n'.join(p for n, p in seg if n & set(fixed))
+                text = self.trim(text, k, [k[2]])
+                text = re.sub(r'^[\s।॥०-९,]+', '', text)  # the number left behind by the verse printed again
+                out.append(dict(work=t, text=sentences(text.replace('\n', ' ')), numbered=list(fixed)))
+                continue
             pick = lambda v: '\n'.join(p for n, p in seg if v in n)
             text, v = pick(k[2]), k[2]
             me = self.moola.get(k, '')
@@ -663,7 +676,7 @@ def build():
             order = {k: i + 1 for i, (k, _) in enumerate(by[r['n']])}
             mula = [renumber(x, order) for x in verse_lines(r['mula'], s.get('second_half'))]
             x = dict(n=r['n'], no='%d.%d' % (p, r['n'] - a + 1), page=r['page'], printed_ref=s['printed'], loc=s['loc'], mula=mula)
-            for f in ('other_text', 'printed_prakarana_no'):
+            for f in ('other_text', 'in_tika', 'printed_prakarana_no'):
                 if f in s:
                     x[f] = s[f]
             x['tika'] = sentences(renumber(flow(r['tika']), order))
@@ -681,6 +694,11 @@ def build():
                     differ = variants(' '.join(mula), verses[s['loc']]['mula'])
                     if differ:
                         x['variants'] = differ
+            if 'in_tika' in s:                  # not in this moola, but the commentators read it here
+                x['verses'] = [s['in_tika']]
+                k = tuple(int(q) for q in s['in_tika'].split('.'))
+                com.moola[k] = key_text(' '.join(x['mula']))
+                verses[s['in_tika']] = dict(mula=' '.join(x['mula']), commentaries=com.on(k))
             unsure = [d['reading'] for d in doubtful if r['page'] <= d['page'] < upto_page[r['n']] and d['reading'] in re.sub(
                 r'\[\[\d+\]\]', '', ' '.join(mula + x['tika'] + [t for f in x.get('footnotes', []) for t in f['text']]))]
             if unsure:

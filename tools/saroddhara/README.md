@@ -66,4 +66,8 @@ python3 tools/saroddhara/check_notes.py [n ...]   → holds study/notes/NNN.json
 * A Bhagavata verse quoted in the tika has its own padaccheda, anvaya and words under `quoted[loc]`, and its
   commentaries under `commentaries[loc]`. One that is itself a shloka of this book is not explained twice; the reader
   links to it.
+* A commentary is linked by the verse number it prints. Where that differs from this moola by one or two, the words
+  decide (`Commentaries.on`); where a tika cuts a chapter differently throughout, `TIKA_NUMBERS` says which of its
+  numbers answer to each verse (5.3, under shloka 296). `in_tika` in `study_shlokas.json` names the verse under which
+  the commentators explain a shloka that this moola does not have (287 and 327).
 * What the pages corrected, and what still needs a look: `docs/SARODDHARA_CORRECTIONS.md`.

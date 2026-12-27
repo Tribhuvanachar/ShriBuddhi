@@ -74,6 +74,22 @@ def test_every_verse_named_on_a_page_is_on_it_or_is_said_to_be_missing(pages):
 GROUPED = {15, 16, 35, 36, 54, 55, 181}
 
 
+def _on(page, loc, work):
+    return next(c for c in page["bhagavata"][loc]["commentaries"] if c["work"] == work)
+
+
+def test_each_commentary_stands_under_the_verse_it_explains(pages):
+    # 5.3 is cut into shorter passages in the two tikas than in this moola
+    page = next(p for p in pages if any(s["n"] == 296 for s in p["shlokas"]))
+    assert _on(page, "5.3.4", "tika_padaratnavali")["text"][0].startswith("‘अर्हसि मुहुः’")
+    assert _on(page, "5.3.10", "tika_padaratnavali")["numbered"] == [13]
+    # a second count in brackets after the verse number closes a passage too
+    assert [n for n, _ in build_study.segments("टीका\nक ।। २० ।। (६)\nख ।। २१ ।।", "टीका")] == [{20}, {21}]
+    # not in this moola, but the commentators read it there
+    commented = {s["n"]: s.get("verses") for p in pages for s in p["shlokas"] if s["n"] in (287, 327)}
+    assert commented == {287: ["10.101.35"], 327: ["10.101.34"]}
+
+
 def test_every_commentary_has_a_name_and_an_author(index, pages):
     works = {c["work"] for p in pages for v in p["bhagavata"].values() for c in v["commentaries"]}
     assert works <= set(index["works"])
