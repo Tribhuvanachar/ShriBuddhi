@@ -5,7 +5,7 @@ The old records in `mula/` and `tika_vishnutirtha/` are unchanged; the study fil
 
 ## Shloka numbers
 
-The print numbers 367 shlokas in 30 prakaranas and a closing section. The records in `mula/` give 72 of these numbers another verse,
+The print numbers 367 shlokas in 30 prakaranas and a closing section. The records in `mula/` give 71 of these numbers another verse,
 mostly because a verse quoted inside the commentary was filed as a shloka and the ones after it moved down.
 
 | No. | Prakarana no. | Bhagavata | Shloka in the print | What `mula/` has under that number |
@@ -80,7 +80,6 @@ mostly because a verse quoted inside the commentary was filed as a shloka and th
 | 311 | 20.75 | 2.2.3 | अतः कविर्नामसु यावदर्थः स्यादप्रमत्तोऽव्यवसायबुद्धिः | यथा हिरण्यं बहुधा समीयते |
 | 312 | 20.76 | 2.2.4 | सत्यां क्षितौ किं कशिपोः | यथा हिरण्यं स्वकृतं पुरस्तात् |
 | 313 | 20.77 | 2.2.5 | चीराणि किं पथि न | अतः कविर्नामसु यावदर्थः स्यादप्रमत्तो |
-| 350 | 28.1 | 11.2.38 | तत्कर्म सङ्कल्पविकल्पकं मनो बुधो | अविद्यमानोऽप्यवभाति हि द्वयो ध्यातुर्धिया |
 | 365 | 31.1 | 10.105.42 | य इदमनुशृणोति श्रावयेद्वा मुरारेश्चरितममृतकीर्तेर्वर्णितं | संसारसिन्धुमतिदुस्तरमुत्तितीर्षोर्नान्यः प्लवो भगवतः पुरुषोत्तमस्य। |
 
 ## Why `mula/` has 371 records for 367 shlokas

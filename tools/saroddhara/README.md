@@ -70,4 +70,7 @@ python3 tools/saroddhara/check_notes.py [n ...]   → holds study/notes/NNN.json
   decide (`Commentaries.on`); where a tika cuts a chapter differently throughout, `TIKA_NUMBERS` says which of its
   numbers answer to each verse (5.3, under shloka 296). `in_tika` in `study_shlokas.json` names the verse under which
   the commentators explain a shloka that this moola does not have (287 and 327).
+* The Tatparya Nirnaya is read from one copy; `TATPARYA_ALSO` names the two verses it leaves out and the lines of the
+  other copy that supply them. `NOTE_OF` sends a footnote printed on one page to the shloka that bears its mark, and
+  `NOT_QUOTED` lists the verses whose words the book only echoes.
 * What the pages corrected, and what still needs a look: `docs/SARODDHARA_CORRECTIONS.md`.

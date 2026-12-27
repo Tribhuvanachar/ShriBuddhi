@@ -55,6 +55,9 @@ PRAKARANA = [                          # printed contents, pages 97-98
     (29, 'नामप्रशंसाप्रकरणम्', 351, 361), (30, 'गुरुदक्षिणाप्रकरणम्', 362, 364),
     (31, 'उपसंहारः', 365, 367),
 ]
+# The copy above leaves out the Tatparya Nirnaya on these two verses; this one has it.
+BTN_ALSO = os.path.join(ROOT, 'data/Tattvavada/SarvaMula/purana_prasthana/bhagavata_tatparya_nirnaya/data.json')
+TATPARYA_ALSO = {(7, 14, 42): 'bhagavata_tatparya_nirnaya_01888', (11, 3, 21): 'bhagavata_tatparya_nirnaya_02326'}
 COMMENTARIES = [
     ('tika_padaratnavali', 'पदरत्नावली', 'श्रीविजयध्वजतीर्थः', r'पदरत्नावली'),
     ('tika_prakashika', 'प्रकाशिका', 'श्रीयदुपत्याचार्यः (यादवार्यः)', r'प्रकाशिका'),
@@ -219,6 +222,14 @@ def rejoin(body, second):
 
 def flow(lines):
     return re.sub(r'\u0001\s*', '', ' '.join(lines)).strip()
+
+
+# Footnotes whose mark neither reading caught: (page, how the note begins) -> the shloka it explains,
+# by the word it glosses. Without this they fall to the last shloka that starts on their page.
+NOTE_OF = {(253, 'स्थूलसन्निहितसूक्ष्मरूपयोः'): 201, (254, '"खण्डस्मृतिर्धारणा'): 203, (255, 'महान्ति धनानि'): 206,
+           (256, '"यस्मात्स चिन्तितो'): 207, (261, 'तुशब्देन कर्दम'): 215, (272, 'सर्वथा वैषम्य'): 225,
+           (272, 'सर्वेषु एकरूप'): 225, (274, 'पञ्चम्यर्थे षष्ठीति'): 227, (274, 'हन्त मुह्येन्न'): 227,
+           (349, 'अत्र पापफल'): 280, (370, 'भक्तिशाणोल्लीढा'): 300, (370, 'यच्छतिरत्र'): 300}
 
 
 def place_notes(body, foot, verse_rows):
@@ -427,7 +438,11 @@ def segments(text, head):
             # "।। २० ।। (६)": a second count in brackets may follow the verse number
             if m and len(re.sub(r'\s*\([०-९0-9]+\)\s*$', '', l).rstrip(' )\'’”"')) - m[-1].end() <= 1:
                 xs = [int(x) for x in re.findall(r'\d+', m[-1][1].translate(DIG))]
-                run = re.search('[–—-]', m[-1][1]) and len(xs) == 2 and 0 < xs[1] - xs[0] < 25
+                dash = re.search('[–—-]', m[-1][1])
+                seen = max((chunk or out or [({0}, '')])[-1][0])
+                if dash and len(xs) == 2 and xs[1] < seen <= int('%d%d' % tuple(xs)) <= seen + 1:
+                    xs = [int('%d%d' % tuple(xs))]      # "६-८": 68, hyphenated where the print broke its line
+                run = dash and len(xs) == 2 and 0 < xs[1] - xs[0] < 25
                 nums = set(range(xs[0], xs[1] + 1)) if run else set(xs)
                 t, buf = '\n'.join(buf), []
                 if chunk and min(nums) == 1:        # the commentator's own verses, numbered apart
@@ -455,6 +470,8 @@ class Commentaries:
             body = x['sanskrit_text'][len(x['mula']):].strip() if x['sanskrit_text'].startswith(x['mula']) else x['sanskrit_text']
             if m and body:
                 self.btn.setdefault((int(m[1]), int(m[3])), []).append((key_text(x['mula']), body))
+        text = {x['id']: x['sanskrit_text'] for x in load(BTN_ALSO)['items']}
+        self.also = {k: re.sub(r'^\([०-९]+\)\s*', '', text[i]) for k, i in TATPARYA_ALSO.items()}
 
     @staticmethod
     def share(v, c):
@@ -480,6 +497,8 @@ class Commentaries:
         return '\n'.join(out)
 
     def tatparya(self, k):
+        if k in self.also:
+            return [self.also[k]]
         me = self.moola.get(k, '')
         for c in range(k[2] - 2, k[2] + 3):
             for m, body in self.btn.get((k[0], c), []):
@@ -530,6 +549,11 @@ class Commentaries:
         return out
 
 
+# Lists of names every author gives in the same words (kinsmen, sacrifices, the seven continents and
+# seas): the tika speaks of the things here, it does not quote the verse.
+NOT_QUOTED = {(70, (2, 4, 2)), (177, (5, 7, 4)), (200, (5, 1, 32)), (200, (5, 1, 33))}
+
+
 def quoted(texts, moola, own):
     """Bhagavata verses quoted in each tika: twelve-letter runs shared with the moola."""
     N, at, norm_t = 12, defaultdict(list), {}
@@ -545,9 +569,12 @@ def quoted(texts, moola, own):
                 hits[(n, k)].append((i, j))
     found = defaultdict(list)
     for (n, k), h in hits.items():
-        if k == own.get(n) or max(Counter((i - j) // 8 for i, j in h).values()) < 8:
+        lane, much = max(sorted(Counter((i - j) // 8 for i, j in h).items()), key=lambda x: x[1])
+        if k == own.get(n) or much < 8 or (n, k) in NOT_QUOTED:
             continue
-        ii = [i for i, _ in h]
+        # only the place that holds most of the verse: its words may come back pages later,
+        # and what stands between the two is not this quotation
+        ii = [i for i, j in h if abs((i - j) // 8 - lane) <= 4]
         found[n].append((min(ii), max(ii) + N, len(set(ii)), k))
     out = {}
     refs = re.compile(r'[(（]\s*(\d{1,2})\s*[।|.,/]+\s*(\d{1,3})\s*[।|.,/]+\s*(\d{1,3})')
@@ -658,6 +685,8 @@ def build():
             n = next(r['n'] for r, (a, e) in zip(rows, spans) if a <= note['line'] < e) if note['line'] >= spans[0][0] else 1
         else:
             n = next(r['n'] for r, (a, e) in reversed(list(zip(rows, spans))) if any(body[i][0] == note['page'] for i in range(a, e)))
+            told = [m for (p, start), m in NOTE_OF.items() if p == note['page'] and flow(note['text']).startswith(start)]
+            n = told[0] if told else n
         by[n].append((k, note))
 
     def renumber(text, order):

@@ -78,6 +78,38 @@ def _on(page, loc, work):
     return next(c for c in page["bhagavata"][loc]["commentaries"] if c["work"] == work)
 
 
+def test_both_halves_of_350_are_there(pages):
+    s = next(s for p in pages for s in p["shlokas"] if s["n"] == 350)
+    assert s["mula"][0].startswith("अविद्यमानोऽप्यवभाति")
+
+
+def test_a_number_split_by_a_hyphen_is_one_number():
+    # the print of 12.12.68 breaks the number over a line: "६-८"
+    got = build_study.segments("सत्यधर्मीया\nक ख ।। ६७ ।।\nग घ ।। ६-८ ।।", "सत्यधर्मीया")
+    assert [sorted(n) for n, _ in got] == [[67], [68]]
+
+
+def test_a_footnote_goes_to_the_shloka_that_bears_its_mark(pages):
+    foot = {s["n"]: [build_study.flow(f["text"]) for f in s.get("footnotes", [])] for p in pages for s in p["shlokas"]}
+    for (_, start), n in build_study.NOTE_OF.items():
+        assert any(t.startswith(start) for t in foot[n]), (n, start)
+
+
+def test_a_verse_the_book_only_echoes_is_not_called_a_quotation(pages):
+    links = {(s["n"], q["loc"]) for p in pages for s in p["shlokas"] for q in s.get("quotes", [])}
+    assert len(links) > 390
+    for n, k in build_study.NOT_QUOTED:
+        assert (n, "%d.%d.%d" % k) not in links
+    for n, loc in ((58, "3.32.1"), (70, "3.31.8"), (106, "3.26.20"), (239, "6.12.10"), (289, "12.10.2")):
+        assert (n, loc) in links  # these were once passed over
+
+
+def test_the_tatparya_that_one_copy_leaves_out_is_linked(pages):
+    for loc in ("7.14.42", "11.3.21"):
+        verse = next(p["bhagavata"][loc] for p in pages if loc in p["bhagavata"])
+        assert verse["commentaries"][0]["work"] == "tatparya_nirnaya"
+
+
 def test_each_commentary_stands_under_the_verse_it_explains(pages):
     # 5.3 is cut into shorter passages in the two tikas than in this moola
     page = next(p for p in pages if any(s["n"] == 296 for s in p["shlokas"]))
