@@ -179,7 +179,7 @@
 
   function secPada(d) {
     var h = '<div class="bs-line deva">' + d.padaccheda.map(function (p) { return "<span>" + esc(p.w) + "</span>"; }).join('<span class="sep">।</span>') + "</div>";
-    if (d.sandhi) h += '<div class="bs-sm deva">सन्धिः: ' + d.sandhi.map(function (s) { return esc(s.t) + ak(s.sutras); }).join(" &nbsp; ") + "</div>";
+    if (d.sandhi && d.sandhi.length) h += '<div class="bs-sm deva">सन्धिः: ' + d.sandhi.map(function (s) { return esc(s.t) + ak(s.sutras); }).join(" &nbsp; ") + "</div>";
     h += '<p class="bs-sm">Tap a word for its derivation and what the commentators say of it.</p>';
     d.padaccheda.forEach(function (p) {
       var b = '<div class="bs-sm deva">' + [p.kind, p.stem && "प्रातिपदिकम्: " + p.stem, p.affix].filter(Boolean).map(esc).join(" · ") + kosha(p.stem || p.w) + "</div>" + steps(p.steps);
