@@ -375,6 +375,7 @@ window.DGE_PATH_LABELS = {
   gurvarthadipika: 'गुर्वर्थदीपिका', nyayamuktavali: 'न्यायमुक्तावली',
   parimala: 'परिमलः', sripadaraja: 'श्रीपादराजः',
   rukminisha_vijaya: 'रुक्मिणीशविजयः', svapna_vrindavana_akhyana: 'स्वप्नवृन्दावनाख्यानम्',
+  manasa_smriti: 'मानसस्मृतिः',
   yuktimallika: 'युक्तिमल्लिका', vijayendra_tirtha: 'विजयेन्द्रतीर्थः',
   vishnu_tirtha: 'विष्णुतीर्थः', vyasatatvajna_tirtha: 'व्यासतत्त्वज्ञतीर्थः',
   chandrika: 'चन्द्रिका', mandaramanjari: 'मन्दारमञ्जरी',
