@@ -44,7 +44,7 @@
 
   if (isBrowser) {
     window.DGE_VERSIONS = window.DGE_VERSIONS || {};
-    window.DGE_VERSIONS['entity-linker.js'] = 'v1.0 (Level 1+2 cross-reference detection + hover/tap card, see SEARCH_ARCHITECTURE.md)';
+    window.DGE_VERSIONS['entity-linker.js'] = 'v1.1 (Roman-letter names match only as whole words. On top of v1.0: Level 1+2 cross-reference detection + hover/tap card, see SEARCH_ARCHITECTURE.md)';
   }
 
   // Pure detection/resolution logic (everything down to findMatches()) has
@@ -133,6 +133,7 @@
   // numeric locator's own characters when the reference resolved to Level 1
   // (`consumed`), so the rendered span covers the whole citation, not just
   // the work name.
+  var WORD_CHAR = /[\p{L}\p{M}]/u;
   function findMatches(text, ix) {
     if (!ix.pattern) return [];
     var out = [];
@@ -145,6 +146,15 @@
       if (!entity) continue;
       if (m.index < last) continue; // inside a match already emitted this pass
       var afterIdx = m.index + alias.length;
+      // A Roman-letter alias must be a word of its own: "ram" (Rāmāyaṇa) is
+      // not inside "Bāla-manoramā" or "grammar". Devanagari aliases are left
+      // alone, because there the case ending is written on to the name.
+      if (/[A-Za-z]/.test(alias) &&
+          ((m.index && WORD_CHAR.test(text[m.index - 1])) ||
+           (afterIdx < text.length && !/\.$/.test(alias) && WORD_CHAR.test(text[afterIdx])))) {
+        ix.pattern.lastIndex = m.index + 1;
+        continue;
+      }
       var loc = parseLocator(text, afterIdx);
       var ref = resolveReference(entity, loc && loc.nums);
       var end = ref.consumed ? afterIdx + loc.matchedLen : afterIdx;
