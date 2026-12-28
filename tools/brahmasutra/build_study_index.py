@@ -28,22 +28,6 @@ OUT = WORK / "study/index.json"
 # Sutras of this patha that are a part of a longer sutra in the Shankara patha.
 JOINED = {"1.4.6": "1.4.5", "3.1.9": "3.1.8", "3.2.25": "3.2.25", "3.3.4": "3.3.3",
           "3.3.51": "3.3.50", "4.2.19": "4.2.19", "4.4.17": "4.4.17"}
-# Same sutra, different place in the pada: the alignment cannot cross.
-MOVED = {"4.4.5": "4.4.7"}
-
-# What the page says where this list and the commentaries part company.
-LIST_NOTES = [
-    {"from": "3.1.27", "to": "3.1.28", "en":
-     "Madhva's bhashya, the Tantradipika and the Sutradipika have one more sutra here, "
-     "अशुद्धमिति चेन्न शब्दात्, before रेतस्सिग्योगोऽथ. This list does not carry it, so the "
-     "commentaries on it stand under 3.1.27."},
-    {"from": "3.2.33", "to": "3.2.43", "en":
-     "Sutra 3.2.33 of this list, सामान्यात्तु, is not in Madhva's bhashya, the Tantradipika or "
-     "the Sutradipika. From here to the end of the pada some commentaries may stand one sutra away."},
-    {"from": "4.4.5", "to": "4.4.7", "en":
-     "Madhva's bhashya, the Tantradipika and the Shankara patha order these three as "
-     "ब्राह्मेण…, चितिमात्रेण…, एवमप्युपन्यासात्…. This list puts एवमप्युपन्यासात् first."},
-]
 
 
 def norm(s: str) -> str:
@@ -95,7 +79,7 @@ def shankara_numbers(sutras) -> dict[str, str]:
         if m:
             theirs.append((".".join(str(int(g)) for g in m.groups()), x["sanskrit_text"].split("॥")[0]))
     ours, theirs = by_pada((u["ref"], u["text"]) for u in sutras), by_pada(theirs)
-    out = {**JOINED, **MOVED}
+    out = dict(JOINED)
     for pada, rows in ours.items():
         for i, j in align([norm(t) for _, t in rows], [norm(t) for _, t in theirs[pada]]):
             out.setdefault(rows[i][0], theirs[pada][j][0])
@@ -118,7 +102,7 @@ def build() -> str:
     head = {"schema": "brahmasutra_index_v1", "generated_by": "tools/brahmasutra/build_study_index.py",
             "layers": [{k: L[k] for k in ("slug", "title", "author", "commentary_on", "text_status") if k in L}
                        for L in layers],
-            "studied": studied, "notes": LIST_NOTES}
+            "studied": studied}
     rows = [{"r": u["ref"], "t": u["text"], "a": u.get("adhikarana", ""), "sh": sh.get(u["ref"], ""),
              "c": [counts[L["slug"]].get(u["ref"], 0) for L in layers]} for u in sutras]
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))

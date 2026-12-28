@@ -36,6 +36,22 @@ class TestBrahmaSutraData(unittest.TestCase):
         code, out = run(sys.executable, os.path.join(TOOLS, "build_sutra_layers.py"), "--check")
         self.assertEqual(code, 0, out)
 
+    def test_sutra_list_follows_the_bhashya_where_the_lead_ruled(self):
+        """Ruled on 28 Dec 2026; the older list differed from the bhashya here."""
+        with open(os.path.join(BS, "sutra", "data.json"), encoding="utf-8") as f:
+            text = {u["ref"]: u["text"] for u in json.load(f)["units"]}
+        self.assertIn("अशुद्धमिति", text["3.1.27"])
+        self.assertIn("रेतः", text["3.1.28"])
+        self.assertTrue(text["3.2.33"].startswith("दर्शनात्"), text["3.2.33"])
+        self.assertFalse([r for r, t in text.items() if "सामान्यात्तु" in t])
+        for ref, start in (("4.4.5", "ब्राह्मेण"), ("4.4.6", "चिति"), ("4.4.7", "एवमप्युपन्यासात्")):
+            self.assertTrue(text[ref].startswith(start), ref + " " + text[ref])
+
+    def test_anuvyakhyana_links_open_at_the_right_verse(self):
+        """Its verses are numbered through the pada, not by sutra."""
+        code, out = run(sys.executable, os.path.join(TOOLS, "link_anuvyakhyana.py"), "--check")
+        self.assertEqual(code, 0, out)
+
     def test_index_lists_every_sutra_once_and_in_order(self):
         with open(os.path.join(BS, "study", "index.json"), encoding="utf-8") as f:
             refs = [tuple(map(int, s["r"].split("."))) for s in json.load(f)["sutras"]]

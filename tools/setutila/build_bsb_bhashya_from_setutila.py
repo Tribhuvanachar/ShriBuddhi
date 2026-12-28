@@ -90,7 +90,7 @@ def main():
     src = json.load(open(BSB, encoding='utf-8'))
     items = src['items']
     # the base sutra layer defines the family ref universe; Setu Tila sutras
-    # that the base edition splits/merges differently (e.g. 3.1.29) are snapped
+    # that the base edition splits/merges differently are snapped
     # onto the last valid base ref so the bhashya stays anchored in-universe.
     base_refs = {u['ref'] for u in json.load(open(SUTRA, encoding='utf-8'))['units']}
     units = []
@@ -133,7 +133,7 @@ def main():
             r = parse_ref(txt)
             if r and (r in base_refs or r == '0.0.0'):
                 cur_ref = r           # a base sutra — anchor here
-            # else: a Setu-Tila-only split (e.g. 3.1.29) — keep the previous
+            # else: a Setu-Tila-only split — keep the previous
             # valid ref so its bhashya stays anchored in the family universe
             if first_word is None:
                 core = re.sub(r'[ॐ०-९\[\]।॥/]', ' ', txt).split()

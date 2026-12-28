@@ -422,11 +422,15 @@ def main() -> int:
     # OM headings). Verified present in the DV source; anchored after the
     # sutra they follow. Restoring them brings the total to exactly the
     # traditional Madhva count of 564. Each lands with a review flag.
+    # On 28 Dec 2026 the lead ruled that Madhva's bhashya decides where this
+    # list and the bhashya part. It reads अशुद्धमिति चेन्न शब्दात् in 3.1 and has
+    # no सामान्यात्तु in 3.2, so the first is supplied here and the second,
+    # supplied until then, is not. See docs/BRAHMASUTRA_INVENTORY.md, 5.
     SUPPLEMENTS = [
         ("1.4", "समाकर्षात्", "जगद्वाचित्वात्"),
         ("2.1", "अधिकं तु भेदनिर्देशात्", "अश्मादिवच्च तदनुपपत्तिः"),
         ("2.1", "उपसंहारदर्शनान्नेति चेन्न क्षीरवद्धि", "देवादिवदपि लोके"),
-        ("3.2", "परमतः सेतून्मानसम्बन्धभेदव्यपदेशेभ्यः", "सामान्यात्तु"),
+        ("3.1", "अन्याधिष्ठिते पूर्ववदभिलापात्", "अशुद्धमिति चेन्न शब्दात्"),
         ("3.3", "न सामान्यादप्युपलब्धेर्मृत्युवन्न हि लोकापत्तिः",
          "परेण च शब्दस्य ताद्विध्यं भूयस्त्वात्त्वनुबन्धः"),
         ("4.2", "वाङ्मनसि दर्शनाच्छब्दाच्च", "अत एव च सर्वाण्यनु"),
@@ -510,6 +514,34 @@ def main() -> int:
                         u["on"] = [rm.get(r, r) for r in u["on"]]
             nums = {int(u["ref"].split(".")[2]) for u in layers["sutra"]
                     if u["ref"].startswith(pada + ".")}
+
+    # ---- order -----------------------------------------------------------
+    # By the same ruling the last sutra of चितिमात्राधिकरणम् is the one the
+    # edition's flow puts first: ब्राह्मेण, चितिमात्रेण, एवमप्युपन्यासात्.
+    # Every layer and the map are re-keyed together, as above.
+    first = next((u for u in layers["sutra"] if u["ref"] == "4.4.5"), None)
+    if first and first["text"].startswith("एवमप्युपन्यासात्"):
+        turn = {"4.4.5": "4.4.7", "4.4.6": "4.4.5", "4.4.7": "4.4.6"}
+        moves = []
+        for lslug, units in layers.items():
+            for u in units:
+                if "on" in u:
+                    u["on"] = [turn.get(r, r) for r in u["on"]]
+                if u["ref"] in turn:
+                    old_id = u["id"]
+                    u["ref"] = turn[u["ref"]]
+                    u["id"] = u["ref"] + "." + old_id.rsplit(".", 1)[1]
+                    moves.append((f"{lslug}:{old_id}", f"{lslug}:{u['id']}"))
+            at = [i for i, u in enumerate(units) if u["ref"] in turn.values()]
+            block = sorted((units[i] for i in at), key=lambda u: u["ref"])
+            for i, u in zip(at, block):
+                units[i] = u
+        vals = {old: dv_map.pop(old) for old, _ in moves if old in dv_map}
+        for old, new in moves:
+            if old in vals:
+                dv_map[new] = vals[old]
+        review.append({"kind": "sutra_reordered", "pada": "4.4",
+                       "refs": sorted(turn)})
 
     # ---- emit ----------------------------------------------------------
     DST.mkdir(parents=True, exist_ok=True)

@@ -355,11 +355,13 @@
     }).catch(function () { /* the card itself reports a failed load */ });
   }
 
+  /* Where a link into another work lands, when that work names not every sutra. */
+  var OPENS = { sutra: "opens at this sutra", section: "opens at this section", pada: "does not name this sutra; opens at the pada" };
   function renderRelated(d, box) {
     if (!(d.related || []).length) return;
     var h = d.related.map(function (r) {
       var w = state.works[r.work], who = w.author || (w.note ? w.note : "");
-      if (r.link) return '<a class="bs-rellink" href="../' + esc(r.link) + '"><span class="w deva">' + esc(w.title) + '</span><span class="a deva">' + esc(who) + '</span><span class="go">open ›</span></a>';
+      if (r.link) return '<a class="bs-rellink" href="../' + esc(r.link) + '"><span class="w deva">' + esc(w.title) + '</span><span class="a deva">' + esc(who) + '</span><span class="go">' + (OPENS[r.at] || "open") + ' ›</span></a>';
       var lo = Array.isArray(r.n) ? r.n[0] : r.n, hi = Array.isArray(r.n) ? r.n[1] : r.n;
       return '<details class="bs-rel" id="rel-' + esc(r.work) + '" data-work="' + esc(r.work) + '" data-lo="' + lo + '" data-hi="' + hi + '" data-n="' + lo + '"><summary><span class="w deva">' + esc(w.title) + '</span><span class="a deva">' + esc(who) + '</span></summary><div class="body"></div></details>';
     }).join("");

@@ -86,8 +86,8 @@ def align(want: list[str], have: list[str], gap: float = -0.45):
 
 
 def pair_up(want: list[str], have: list[str]):
-    """align(), then join what order alone kept apart: the prints set two
-    sutras in another place in their pada (4.2.16, 4.4.5)."""
+    """align(), then join what order alone kept apart: the prints set one
+    sutra in another place in its pada (4.2.16)."""
     pairs = align(want, have)
     for i in [a for a, b in pairs if b is None]:
         for j in [b for a, b in pairs if a is None]:
