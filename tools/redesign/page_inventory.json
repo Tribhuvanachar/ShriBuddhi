@@ -303,6 +303,22 @@
    "title": "Tīrtha Prabandha — Holy Places Database"
   },
   {
+   "path": "vedanta/brahmasutra.html",
+   "gated": true,
+   "first_head_script": "vandana-guard.js",
+   "vandana_guard_first": true,
+   "has_site_footer_js": false,
+   "has_ai_js": false,
+   "has_modals_js": true,
+   "css_links": [
+    "../css/vyakarana-base.css",
+    "../css/ashtadhyayi.css",
+    "../css/intellisense.css",
+    "../css/brahmasutra.css"
+   ],
+   "title": "ब्रह्मसूत्राणि · DGE वेदान्तः"
+  },
+  {
    "path": "vyakarana/ashtadhyayi/index.html",
    "gated": true,
    "first_head_script": "vandana-guard.js",

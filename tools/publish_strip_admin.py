@@ -87,6 +87,12 @@ EXACT = {
     "dasa-sahitya/index.html": [
         ("document.getElementById('sourcesDetail')", "{}"),
     ],
+    # The Brahma Sutra study page stays in the workshop (publish_clean_repo.py
+    # leaves the vedanta/ folder out), so its menu line must not reach readers.
+    "js/dge-nav-rail.js": [
+        ('    { id: "brahmasutra", group: "read", label: "Brahma Sūtra", glyph: "ब्र", '
+         'href: "vedanta/brahmasutra.html" },\n', ''),
+    ],
 }
 
 # What must be gone from the staged HTML when this finishes.

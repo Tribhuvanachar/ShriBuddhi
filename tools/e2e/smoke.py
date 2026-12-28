@@ -64,6 +64,7 @@ PAGES = [
     ("/kosha2.html", "kosha"),
     ("/vyakarana/dhatu.html", "dhatupatha"),
     ("/vyakarana/ashtadhyayi.html", "ashtadhyayi"),
+    ("/vedanta/brahmasutra.html", "brahmasutra"),
     ("/dasa-sahitya/index.html", "dasa sahitya"),
     ("/guru-parampara/index.html", "guru parampara"),
     ("/kavya/index.html", "kavya"),
