@@ -1,9 +1,9 @@
 {
  "generated_note": "DGE library load status. Regenerate with tools/gen_library_status.py.",
  "totals": {
-  "leaves": 2870,
-  "loaded": 1290,
-  "items": 926077
+  "leaves": 2920,
+  "loaded": 1345,
+  "items": 994596
  },
  "sections": {
   "Tattvavada": {
@@ -52,9 +52,9 @@
    "items": 14615
   },
   "smriti_dharma": {
-   "total": 28,
-   "loaded": 11,
-   "items": 10175
+   "total": 78,
+   "loaded": 66,
+   "items": 78694
   },
   "upaveda": {
    "total": 46,
@@ -2554,14 +2554,64 @@
   "shastra/ratna_pariksha/agastiya": 42,
   "shastra/ratna_pariksha/ratnadipika": 105,
   "shastra/shainika_shastra/mula": 375,
-  "smriti_dharma/dharmashastra/chaturvarga_chintamani": 0,
+  "smriti_dharma/dharmashastra/bhagavanta_bhaskara/achara_mayukha": 220,
+  "smriti_dharma/dharmashastra/bhagavanta_bhaskara/dana_mayukha": 547,
+  "smriti_dharma/dharmashastra/bhagavanta_bhaskara/niti_mayukha": 166,
+  "smriti_dharma/dharmashastra/bhagavanta_bhaskara/prayashchitta_mayukha": 362,
+  "smriti_dharma/dharmashastra/bhagavanta_bhaskara/samaya_mayukha": 297,
+  "smriti_dharma/dharmashastra/bhagavanta_bhaskara/samskara_mayukha": 276,
+  "smriti_dharma/dharmashastra/bhagavanta_bhaskara/shraddha_mayukha": 718,
+  "smriti_dharma/dharmashastra/bhagavanta_bhaskara/vyavahara_mayukha": 560,
+  "smriti_dharma/dharmashastra/chaturvarga_chintamani/dana_khanda": 2541,
+  "smriti_dharma/dharmashastra/chaturvarga_chintamani/kala_nirnaya": 3047,
+  "smriti_dharma/dharmashastra/chaturvarga_chintamani/prayashchitta_khanda": 2813,
+  "smriti_dharma/dharmashastra/chaturvarga_chintamani/shraddha_kalpa_1": 2486,
+  "smriti_dharma/dharmashastra/chaturvarga_chintamani/shraddha_kalpa_2": 2791,
+  "smriti_dharma/dharmashastra/chaturvarga_chintamani/vrata_khanda_1": 2557,
+  "smriti_dharma/dharmashastra/chaturvarga_chintamani/vrata_khanda_2": 1582,
   "smriti_dharma/dharmashastra/dayabhaga": 677,
-  "smriti_dharma/dharmashastra/dharma_sindhu": 0,
+  "smriti_dharma/dharmashastra/dharma_sindhu": 708,
   "smriti_dharma/dharmashastra/grihastha_ratnakara": 60,
-  "smriti_dharma/dharmashastra/kalpataru": 0,
+  "smriti_dharma/dharmashastra/kalpataru/brahmachari_kanda": 768,
+  "smriti_dharma/dharmashastra/kalpataru/dana_kanda": 1167,
+  "smriti_dharma/dharmashastra/kalpataru/grihastha_kanda": 841,
+  "smriti_dharma/dharmashastra/kalpataru/moksha_kanda": 391,
+  "smriti_dharma/dharmashastra/kalpataru/niyatakala_kanda": 725,
+  "smriti_dharma/dharmashastra/kalpataru/pratishtha_kanda": 223,
+  "smriti_dharma/dharmashastra/kalpataru/rajadharma_kanda": 305,
+  "smriti_dharma/dharmashastra/kalpataru/shraddha_kanda": 607,
+  "smriti_dharma/dharmashastra/kalpataru/shuddhi_kanda": 377,
+  "smriti_dharma/dharmashastra/kalpataru/tirthavivechana_kanda": 276,
+  "smriti_dharma/dharmashastra/kalpataru/vrata_kanda": 703,
+  "smriti_dharma/dharmashastra/kalpataru/vyavahara_kanda": 2146,
+  "smriti_dharma/dharmashastra/madana_parijata": 1087,
   "smriti_dharma/dharmashastra/mitakshara": 776,
-  "smriti_dharma/dharmashastra/nirnaya_sindhu": 0,
-  "smriti_dharma/dharmashastra/smriti_chandrika": 0,
+  "smriti_dharma/dharmashastra/nirnaya_sindhu": 1204,
+  "smriti_dharma/dharmashastra/parashara_madhaviya/achara_kanda": 2571,
+  "smriti_dharma/dharmashastra/parashara_madhaviya/prayashchitta_kanda": 1894,
+  "smriti_dharma/dharmashastra/parashara_madhaviya/vyavahara_kanda": 1672,
+  "smriti_dharma/dharmashastra/prayashchittendu_shekhara": 291,
+  "smriti_dharma/dharmashastra/samskara_kaustubha": 909,
+  "smriti_dharma/dharmashastra/smriti_chandrika/ahnika_kanda": 1549,
+  "smriti_dharma/dharmashastra/smriti_chandrika/ashaucha_kanda": 629,
+  "smriti_dharma/dharmashastra/smriti_chandrika/samskara_kanda": 859,
+  "smriti_dharma/dharmashastra/smriti_chandrika/shraddha_kanda": 1446,
+  "smriti_dharma/dharmashastra/smriti_chandrika/vyavahara_kanda": 2873,
+  "smriti_dharma/dharmashastra/smriti_kaustubha": 1014,
+  "smriti_dharma/dharmashastra/smriti_muktaphala/ahnika_kanda": 3367,
+  "smriti_dharma/dharmashastra/smriti_muktaphala/ashaucha_kanda": 340,
+  "smriti_dharma/dharmashastra/smriti_muktaphala/shraddha_kanda": 985,
+  "smriti_dharma/dharmashastra/smriti_muktaphala/tithi_prayashchitta_kanda": 414,
+  "smriti_dharma/dharmashastra/smriti_muktaphala/varnashrama_dharma_kanda": 2448,
+  "smriti_dharma/dharmashastra/smrityarthasara": 347,
+  "smriti_dharma/dharmashastra/viramitrodaya/paribhasha_prakasha": 331,
+  "smriti_dharma/dharmashastra/viramitrodaya/puja_prakasha": 498,
+  "smriti_dharma/dharmashastra/viramitrodaya/rajaniti_prakasha": 1052,
+  "smriti_dharma/dharmashastra/viramitrodaya/samaya_prakasha": 1577,
+  "smriti_dharma/dharmashastra/viramitrodaya/samskara_prakasha": 2919,
+  "smriti_dharma/dharmashastra/viramitrodaya/shraddha_prakasha": 1824,
+  "smriti_dharma/dharmashastra/viramitrodaya/tirtha_prakasha": 1456,
+  "smriti_dharma/dharmashastra/viramitrodaya/vyavahara_prakasha": 2763,
   "smriti_dharma/smriti/angiras_smriti": 0,
   "smriti_dharma/smriti/atri_smriti": 0,
   "smriti_dharma/smriti/baudhayana_smriti": 0,
@@ -3066,17 +3116,6 @@
     }
    ]
   },
-  "smriti_dharma/dharmashastra/dharma_sindhu": {
-   "status": "pdf_ocr_candidate",
-   "candidates": [
-    {
-     "label": "Dharmasindhu by Kashinath Upadhyay, Bombay 1907",
-     "url": "https://archive.org/download/kict-dharmasindhu-by-kashinath-upadhyay-sanskrit-dharma/Dharmasindhu%20By%20Kashinath%20Upadhyay%20Sanskrit%20Dharmashastra%20Bombay%201907%20-%20Khemraj%20Shrikrishnadas.pdf",
-     "format": "archive_org_pdf",
-     "note": "Matches taxonomy's own _default_author (Kashinatha Upadhyaya) exactly. archive.org 'Text PDF' format."
-    }
-   ]
-  },
   "smriti_dharma/dharmashastra/kalpataru": {
    "status": "text_available",
    "candidates": [
@@ -3145,17 +3184,6 @@
      "url": "https://docs.google.com/document/d/18UY_o0jd25A_GejleX6wF1-riHWjNbd8velN4ht_jqA/export?format=txt",
      "format": "google_doc_txt_export",
      "note": ""
-    }
-   ]
-  },
-  "smriti_dharma/dharmashastra/nirnaya_sindhu": {
-   "status": "pdf_ocr_candidate",
-   "candidates": [
-    {
-     "label": "Nirnayasindhu of Kamalakara Bhatta (Fasc. XV-XX)",
-     "url": "https://archive.org/download/ksu.d42.nirnayasindhuofk0000gopa/ksu.d42.nirnayasindhuofk0000gopa.pdf",
-     "format": "archive_org_pdf",
-     "note": "Sanskrit, archive.org 'Text PDF' format (has an embedded text layer already, not a bare image scan)."
     }
    ]
   },
