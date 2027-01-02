@@ -49,7 +49,7 @@ from opaque_ids import private_names
 # `firebase-hosting.json` goes with it: deploy configuration, whose ignore list names
 # private-side directories that do not exist publicly. deploy-firebase-hosting.yml
 # copies it into the checkout at deploy time.
-EXCLUDE_DIRS = (".git", ".github", ".claude", "docs", "admin", "tools", "firebase",
+EXCLUDE_DIRS = (".git", ".github", ".claude", ".cache", ".idea", "docs", "admin", "tools", "firebase",
                 "node_modules", ".pytest_cache", "__pycache__")
 
 # Paths that must NOT be pruned by bare name anywhere in the tree (unlike
@@ -144,27 +144,28 @@ STALE_NAMES = ("tribhuvanachar.github.io", "Tribhuvanachar/buddhi",
 TEXT_SUFFIXES = (".js", ".html", ".json", ".css", ".md", ".txt", ".xml", ".yml", ".yaml")
 
 
+def is_stage_excluded_dir(path: str) -> bool:
+    """Workshop-only directory policy, shared with the public search build."""
+    rel = path.replace(os.sep, "/")
+    return any(part in EXCLUDE_DIRS for part in rel.split("/")) or any(
+        rel == rule or rel.startswith(rule + "/") for rule in EXCLUDE_RELATIVE_DIRS
+    )
+
+
 def walk(source: str):
     """Every file that would be published, relative to the source root."""
     for root, dirs, files in os.walk(source):
-        dirs[:] = [d for d in dirs if d not in EXCLUDE_DIRS]
-        # Prune the trees that never publish. Pruned here rather than filtered
-        # per-file so os.walk does not descend 393 directories to throw them
-        # all away, and pruned by RELATIVE PATH because EXCLUDE_DIRS matches a
-        # basename anywhere in the tree -- which would be wrong for these.
-        dirs[:] = [d for d in dirs
-                   if not is_unpublished(os.path.relpath(os.path.join(root, d), source))]
-        dirs[:] = [d for d in dirs
-                   if os.path.relpath(os.path.join(root, d), source).replace(os.sep, "/")
-                   not in EXCLUDE_RELATIVE_DIRS]
+        # Prune exclusions before walking large workshop-only data trees.
+        paths = [(d, os.path.relpath(os.path.join(root, d), source)) for d in dirs]
+        dirs[:] = [d for d, rel in paths if not (is_stage_excluded_dir(rel) or is_unpublished(rel))]
         for name in files:
             if name in EXCLUDE_FILES:
                 continue
             if any(fnmatch.fnmatch(name, g) for g in EXCLUDE_GLOBS):
                 continue
             full = os.path.join(root, name)
-            rel = os.path.relpath(full, source)
-            if rel.replace(os.sep, "/") in EXCLUDE_RELATIVE_FILES:
+            rel = os.path.relpath(full, source).replace(os.sep, "/")
+            if rel in EXCLUDE_RELATIVE_FILES:
                 continue
             yield full, rel
 
@@ -419,6 +420,11 @@ def main(argv=None) -> int:
         for rel, name, _ in left[:10]:
             print("    %-40s %s" % (rel[:40], name), file=sys.stderr)
         return 5
+
+    # Derive reader availability from the exact rewritten public tree, never
+    # from the workshop's private paths or an independently rebuilt index.
+    from build_release_descriptor import write_release
+    write_release(args.out)
 
     sha = commit(args.out, args.author, args.message)
     print("staged %d file(s) and made ONE commit with no parent: %s" % (n, sha[:12]))
