@@ -4134,13 +4134,15 @@
     ],
     "cost": [],
     "scripts": [
-     "tools/publish_clean_repo.py"
+     "tools/publish_clean_repo.py",
+     "tools/verify_no_private_provenance.py"
     ],
     "missing_scripts": [],
     "writes": [
-     "force-pushes a dist/staging branch"
+     "force-pushes a dist/staging branch",
+     "uploads a run artifact"
     ],
-    "lines": 161
+    "lines": 178
    }
   },
   "publish-wordnet.yml": {
@@ -4273,17 +4275,10 @@
     "inputs": [
      {
       "name": "open_pr",
-      "label": "Open a PR with the refreshed index (off = commit straight to a branch you can inspect)",
+      "label": "Open a draft PR with refreshed backlinks, status and any verified index pin",
       "type": "boolean",
       "default": true,
       "required": true
-     },
-     {
-      "name": "include_kavya",
-      "label": "Also index the Kavya corpus from the kavya-dist branch",
-      "type": "boolean",
-      "default": true,
-      "required": false
      },
      {
       "name": "commentaries",
@@ -4330,14 +4325,16 @@
     "cost": [],
     "scripts": [
      "tools/build_search_index.py",
-     "tools/gen_library_status.py"
+     "tools/gen_library_status.py",
+     "tools/search_build_identity.py",
+     "tools/shard_backlinks.py"
     ],
     "missing_scripts": [],
     "writes": [
      "opens a pull request",
      "commits directly to the branch it ran on"
     ],
-    "lines": 407
+    "lines": 425
    }
   },
   "scheduler.yml": {
@@ -4906,7 +4903,7 @@
    }
   }
  },
- "generated_at": "2026-12-31 00:57 IST",
+ "generated_at": "2027-01-02 17:12 IST",
  "workflow_categories": [
   {
    "id": "source-sync",
