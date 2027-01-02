@@ -28,15 +28,18 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
+import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from unpublished_trees import PRIVATE_TREES, UNDECIDED_TREES, is_unpublished
 from opaque_ids import private_names
+from verify_no_private_provenance import PRIVATE_LABELS, SITE_RE
 
 # Paths that describe HOW the site is made rather than what it contains.
 # Nothing here is content; every one of them is tooling, configuration or a
@@ -285,6 +288,91 @@ def stage(source: str, out: str) -> int:
     return count
 
 
+def prune_private_source_readings(doc) -> int:
+    """Drop rights-unresolved variants from reference readings only.
+
+    A private reading must not be relabelled as if it were our own. Preserve
+    the reference, its public witnesses, primary text and all other fields.
+    Unknown provenance elsewhere must still fail the independent strict gate.
+    """
+    removed = 0
+
+    def visit(node):
+        nonlocal removed
+        if isinstance(node, dict):
+            refs = node.get("references")
+            if isinstance(refs, list):
+                for ref in refs:
+                    readings = ref.get("readings") if isinstance(ref, dict) else None
+                    if isinstance(readings, dict):
+                        for name in list(readings):
+                            if name.lower() in PRIVATE_LABELS or SITE_RE.search(name):
+                                del readings[name]
+                                removed += 1
+            for value in node.values():
+                visit(value)
+        elif isinstance(node, list):
+            for value in node:
+                visit(value)
+
+    visit(doc)
+    return removed
+
+
+def sanitize_staged_provenance(out: str) -> tuple[int, int]:
+    """Remove narrowly identified source-only metadata from the staged copy.
+
+    Do not edit the workshop or suppress failures in the strict provenance
+    scanner. In particular, never replace private source IDs with aliases.
+    """
+    root = Path(out)
+    changed = removed = 0
+    for path in (root / "data").rglob("*.json"):
+        raw = path.read_bytes()
+        if b'"readings"' not in raw or b'"references"' not in raw:
+            continue
+        doc = json.loads(raw.decode("utf-8"))
+        count = prune_private_source_readings(doc)
+        if count:
+            path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n",
+                            encoding="utf-8", newline="\n")
+            changed += 1
+            removed += count
+    seo = root / "config" / "seo.json"
+    if seo.is_file():
+        doc = json.loads(seo.read_text(encoding="utf-8"))
+        roots = doc.get("rootMap", {})
+        count = 0
+        for name in list(roots):
+            if name.lower() in PRIVATE_LABELS or SITE_RE.search(name):
+                del roots[name]
+                count += 1
+        if count:
+            seo.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n",
+                           encoding="utf-8", newline="\n")
+            changed += 1
+            removed += count
+    # Old source-named taxonomy categories can survive a corpus migration
+    # even when no such directory exists in the staged public tree. Drop
+    # only stale source categories, never a live shelf or a public category.
+    taxonomy = root / "data" / "taxonomy.json"
+    if taxonomy.is_file():
+        doc = json.loads(taxonomy.read_text(encoding="utf-8"))
+        dvaita = doc.get("darshana", {}).get("vedanta", {}).get("dvaita", {})
+        count = 0
+        for name in list(dvaita):
+            if name.lower() in PRIVATE_LABELS and not (
+                    root / "data" / "darshana" / "vedanta" / "dvaita" / name).exists():
+                del dvaita[name]
+                count += 1
+        if count:
+            taxonomy.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n",
+                                encoding="utf-8", newline="\n")
+            changed += 1
+            removed += count
+    return changed, removed
+
+
 def commit(out: str, author: str, message: str) -> str:
     """One commit, no parent. Author and date are the caller's, not git's
     guess from the environment -- the point is a clean, deliberate record."""
@@ -420,6 +508,13 @@ def main(argv=None) -> int:
         for rel, name, _ in left[:10]:
             print("    %-40s %s" % (rel[:40], name), file=sys.stderr)
         return 5
+
+    # Variant readings and obsolete SEO root aliases carry source-specific
+    # provenance as JSON keys, not as shelf paths. Remove those entries only
+    # from the staged copy before computing the release identity. The separate
+    # strict provenance scan must still validate the entire staged tree.
+    changed, removed = sanitize_staged_provenance(args.out)
+    print(f"Removed {removed} source-only entries from {changed} staged JSON files.")
 
     # Derive reader availability from the exact rewritten public tree, never
     # from the workshop's private paths or an independently rebuilt index.

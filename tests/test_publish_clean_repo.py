@@ -234,5 +234,68 @@ class TheRootConfigAndContentMirrorsPublishAsCommitted(Fixture):
         self.assertFalse(os.path.exists(os.path.join(self.out, "admin")))
 
 
+
+class StagedProvenance(Fixture):
+    def test_removes_only_source_variants_and_stale_aliases_in_staged_copy(self):
+        import json
+        from pathlib import Path
+        from verify_no_private_provenance import scan, main as strict_scan
+
+        src = Path(self.src)
+        staged = Path(self.out)
+        original = {
+            "items": [{"id": 7, "sanskrit_text": "Primary reviewed text",
+                       "references": [{"kind": "citation", "block": 2,
+                                       "readings": {"setutila": "private reading",
+                                                    "bg_patha": "reviewed reading"}}]}],
+            "notes": "Ordinary discussion of setutila is not a source key",
+        }
+        cfg = {"rootMap": {"DvaitaVedanta": "dvaitavedanta", "vedas": "veda"},
+               "canonicalLive": False}
+        tax = {"darshana": {"vedanta": {"dvaita": {
+            "DvaitaVedanta": {"old": {}}, "SetuTila": {"old": {}},
+            "public": {"work": {}}}}}}
+        for rel, doc in (("data/public/data.json", original), ("config/seo.json", cfg),
+                         ("data/taxonomy.json", tax)):
+            f = src / rel
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(json.dumps(doc), encoding="utf-8")
+        publish.stage(self.src, self.out)
+        assert publish.sanitize_staged_provenance(self.out) == (3, 4)
+        clean = json.loads((staged / "data/public/data.json").read_text(encoding="utf-8"))
+        expected = json.loads(json.dumps(original))
+        del expected["items"][0]["references"][0]["readings"]["setutila"]
+        assert clean == expected
+        assert json.loads((src / "data/public/data.json").read_text(encoding="utf-8")) == original
+        assert json.loads((staged / "config/seo.json").read_text(encoding="utf-8")) == {
+            "rootMap": {"vedas": "veda"}, "canonicalLive": False}
+        assert json.loads((staged / "data/taxonomy.json").read_text(encoding="utf-8")) == {
+            "darshana": {"vedanta": {"dvaita": {"public": {"work": {}}}}}}
+        assert scan(clean) == []
+        assert strict_scan(["--strict", "--data", self.out]) == 0
+        assert publish.sanitize_staged_provenance(self.out) == (0, 0)
+
+    def test_unexpected_private_metadata_still_blocks_the_release(self):
+        import json
+        from pathlib import Path
+        from verify_no_private_provenance import main as strict_scan
+        publish.stage(self.src, self.out)
+        p = Path(self.out) / "data/unknown.json"
+        p.write_text(json.dumps({"source_url": "https://setutila.in/example"}), encoding="utf-8")
+        assert publish.sanitize_staged_provenance(self.out) == (0, 0)
+        assert strict_scan(["--strict", "--data", self.out]) == 1
+
+    def test_live_source_named_taxonomy_is_not_silently_hidden(self):
+        import json
+        from pathlib import Path
+        from verify_no_private_provenance import main as strict_scan
+        publish.stage(self.src, self.out)
+        root = Path(self.out) / "data"
+        (root / "darshana/vedanta/dvaita/SetuTila").mkdir(parents=True)
+        (root / "taxonomy.json").write_text(json.dumps({"darshana": {"vedanta": {
+            "dvaita": {"SetuTila": {"live": {}}}}}}), encoding="utf-8")
+        assert publish.sanitize_staged_provenance(self.out) == (0, 0)
+        assert strict_scan(["--strict", "--data", self.out]) == 1
+
 if __name__ == "__main__":
     unittest.main()
