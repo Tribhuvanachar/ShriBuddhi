@@ -277,7 +277,13 @@ class MultiScriptClient(unittest.TestCase):
         with open(os.path.join(self.base, "js", "ai.js"), encoding="utf-8") as fh:
             ai = fh.read()
         self.assertIn("function dgeLookupWordText()", ai)
-        self.assertEqual(ai.count("const word = dgeLookupWordText();"), 4)
+        # Assert each action normalises its selection, not the shape of its
+        # local variable: Shabda now splits the normalised selection into words.
+        for action in ("Shabda", "VidyutSandhi", "Dhatu", "CorpusSearch"):
+            with self.subTest(action=action):
+                start = ai.index(f"window.dgeOpen{action}ForSelection = function")
+                end = ai.index("\n};", start)
+                self.assertIn("dgeLookupWordText()", ai[start:end])
         self.assertIn("window.dgeToDevanagariWord", self.js)
 
 
